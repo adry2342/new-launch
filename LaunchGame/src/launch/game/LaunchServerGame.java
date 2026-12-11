@@ -2458,7 +2458,13 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
     {
         LaunchLog.Log(LaunchLog.LogType.GAME, LOG_NAME, String.format("Validating %s's %s construction attempt...", player.GetName(), structureName));
         
-        if(player.Functioning())
+        if(player.Functioning() && !player.GetPosition().GetValid())
+        {
+            //New Launch fix: the player's GPS position hasn't reached the server yet (e.g. right after respawn).
+            //Building now would drop the structure at the "unset" coordinate in the middle of nowhere.
+            LaunchLog.Log(LaunchLog.LogType.GAME, LOG_NAME, "...Invalid. Player position not known yet.");
+        }
+        else if(player.Functioning())
         {
             if(GetNearbyStructures(player).isEmpty())
             {

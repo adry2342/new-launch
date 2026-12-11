@@ -20,10 +20,10 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 application {
-    mainClass = 'launchai.Main'
+    mainClass = 'launchai.TestBot'
 }
 
 jar {
     archiveFileName = 'LaunchBots.jar'
-    manifest { attributes 'Main-Class': 'launchai.Main' }
+    manifest { attributes 'Main-Class': 'launchai.TestBot' }
 }

@@ -20,3 +20,6 @@ project(':server').projectDir = file('LaunchServer')
 
 include ':app'
 project(':app').projectDir = file('LaunchClient/app')
+
+include ':bots'
+project(':bots').projectDir = file('LaunchAI')
