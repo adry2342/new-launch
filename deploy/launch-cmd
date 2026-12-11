@@ -1,0 +1,5 @@
+#!/bin/bash
+# Usage: launch-cmd <console command>   e.g.  launch-cmd list player   |  launch-cmd adminify 1
+echo "$*" >> /opt/launch/console.in
+sleep 2
+journalctl -u launch -n 30 --no-pager

@@ -100,9 +100,12 @@ public class LaunchConsole
         return Result.toString();
     }
     
+    //New Launch: one reader for the whole session. A new BufferedReader per tick discarded any
+    //lines it had already buffered, so commands arriving together (e.g. "save" then "quit") were lost.
+    private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
     public void Tick()
     {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
         try
         {

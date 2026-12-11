@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Game>
+    <PoisonedIPs/>
+    <Emulators/>
+    <MultiAccountors>
+        <MultiAccountor Name="com.lbe.parallel.intl"/>
+    </MultiAccountors>
+    <SpoofApps>
+        <SpoofApp Name="com.lexa.fakegps"/>
+    </SpoofApps>
+    <Users/>
+    <Alliances/>
+    <Wars/>
+    <Players/>
+    <Missiles/>
+    <Interceptors/>
+    <MissileSites/>
+    <SAMSites/>
+    <Loots/>
+    <Radiations/>
+</Game>

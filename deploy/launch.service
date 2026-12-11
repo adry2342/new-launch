@@ -1,0 +1,18 @@
+[Unit]
+Description=New Launch game server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=launch
+WorkingDirectory=/opt/launch
+# Console commands are fed through /opt/launch/console.in (see launch-cmd).
+ExecStart=/bin/bash -c 'exec tail -n 0 -F /opt/launch/console.in | exec java -Xmx1g -jar /opt/launch/LaunchServer.jar'
+Restart=always
+RestartSec=10
+# SIGTERM -> the server's shutdown hook saves game.xml
+KillSignal=SIGTERM
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target
