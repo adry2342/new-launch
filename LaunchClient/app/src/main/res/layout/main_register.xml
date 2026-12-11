@@ -92,6 +92,45 @@
                 android:inputType="textCapWords"/>
         </LinearLayout>
 
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:text="@string/account_have_code"
+            android:layout_marginTop="@dimen/MainViewSpacing"
+            android:layout_marginLeft="@dimen/MainViewSideMargin"
+            android:layout_marginRight="@dimen/MainViewSideMargin"/>
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/MainViewSideMargin"
+            android:layout_marginRight="@dimen/MainViewSideMargin">
+
+            <EditText
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/TextViewHeight"
+                android:id="@+id/txtRestoreAccountRegister"
+                android:hint="@string/account_restore_hint"
+                android:background="@drawable/edittext_background"
+                android:maxLines="1"
+                android:inputType="textNoSuggestions"/>
+
+            <TextView
+                android:background="@drawable/text_button_normal"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/TextViewHeight"
+                android:text="@string/account_restore_short"
+                android:id="@+id/btnRestoreAccountRegister"
+                android:gravity="center"
+                android:paddingLeft="@dimen/MainViewSideMargin"
+                android:paddingRight="@dimen/MainViewSideMargin"
+                android:layout_marginLeft="@dimen/MainViewSideMargin"
+                android:clickable="true"/>
+        </LinearLayout>
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">

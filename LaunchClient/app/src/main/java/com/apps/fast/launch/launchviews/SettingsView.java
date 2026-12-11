@@ -152,23 +152,7 @@ public class SettingsView extends LaunchView
             {
                 String strCode = ((EditText) findViewById(R.id.txtRestoreAccount)).getText().toString();
 
-                if(Utilities.SetIdentityString(context, strCode))
-                {
-                    activity.ShowBasicOKDialog(context.getString(R.string.account_restored));
-                    postDelayed(new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            activity.finishAndRemoveTask();
-                            Runtime.getRuntime().exit(0);
-                        }
-                    }, 3000);
-                }
-                else
-                {
-                    activity.ShowBasicOKDialog(context.getString(R.string.account_restore_invalid));
-                }
+                activity.RestoreAccount(strCode);
             }
         });
 

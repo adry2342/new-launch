@@ -908,6 +908,31 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
         ReturnToMainView();
     }
 
+    /**
+     * New Launch: replace this device's identity with a backed-up account code, then close the app so it
+     * logs in with the restored account when reopened.
+     */
+    public void RestoreAccount(String strCode)
+    {
+        if(Utilities.SetIdentityString(this, strCode))
+        {
+            ShowBasicOKDialog(getString(R.string.account_restored));
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    finishAndRemoveTask();
+                    Runtime.getRuntime().exit(0);
+                }
+            }, 3000);
+        }
+        else
+        {
+            ShowBasicOKDialog(getString(R.string.account_restore_invalid));
+        }
+    }
+
     public void ShowBasicOKDialog(final String strMessage)
     {
         final Context context = this;

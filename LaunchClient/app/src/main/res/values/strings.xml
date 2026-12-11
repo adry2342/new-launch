@@ -11,20 +11,20 @@
     <string name="disclaimer2">Playing this game whilst driving, operating machinery, cycling, or whilst in command of air or water craft may be illegal and dangerous.</string>
     <string name="disclaimer3">Observe all local laws, and do not engage in unlawful trespass or other criminal activity.</string>
     <string name="disclaimer4">You are solely responsible for your decision to play this game, and any consequences that may arise from doing so. Keep it fun, stay safe, and don\'t neglect other life responsibilities!</string>
-    <string name="privacy1">Launch! is a free game that does not engage in any marketing whatsoever, and personal information will be treated with utmost respect. Policy changes will always be by prior agreement in order to continue playing, should Launch! ever become a marketable product.</string>
-    <string name="privacy2">A unique, securely-encrypted key derived from your device\'s identity is used for the sole purpose of identifying your account. Other non-personally-identifying parameters of the device, and lists of running apps/services, may be accessed to prevent cheating.</string>
+    <string name="privacy1">New Launch is a private, non-commercial revival of Launch! played among friends. There is no advertising, no marketing and no data is sold or shared outside this server.</string>
+    <string name="privacy2">Your account is a random code generated on this phone; no phone number, IMEI or other hardware identifier is used. Some non-personal device details and the list of running apps may be checked to prevent cheating.</string>
     <string name="privacy3">Your real world location will be shared with other players. A \"Privacy Zone\" feature exists which allows you to obscure sensitive locations such as home and workplaces from the game. It is advisable to make use of this facility before you begin playing, by clicking the icon on the registration screen or accessing it in the Settings menu later. It bears the following symbol:</string>
-    <string name="privacy4">All in-game activity is logged on the server for administration, debugging and development purposes. Cooperation with the UK authorities (or their nominated parties) will be made in the highly unlikely event that they should wish to access the data for the purposes of law enforcement, security or national interests.</string>
-    <string name="rules1">Manipulating your GPS location (\"location spoofing\"), multi-accounting from one device and use of emulators are STRICTLY FORBIDDEN. These are all easily detected, and permanent IP bans, with NO PRIOR WARNING, shall apply to each. DO NOT CONTINUE IF YOU ARE USING AN EMULATOR, HAVE MODIFIED YOUR DEVICE\'S IMEI/MEID OR HAVE ANY APPS INSTALLED THAT WOULD FACILITATE GPS POSITION MANIPULATION OR MULTI ACCOUNTING (Such as \"Fake GPS Location\" and \"Parallel Space\"). This is taken very seriously and there will be no more warnings! Play fair or don\'t play at all!</string>
+    <string name="privacy4">All in-game activity is logged on the server, which is run by the server admin, for administration and debugging purposes. Only the admin has access to these logs.</string>
+    <string name="rules1">Faking your GPS location (\"location spoofing\") and playing with several accounts are forbidden. The admin can see this and may remove offending players. Play fair!</string>
     <string name="rules2">Usernames, avatars or other in-game communications that are offensive, pornographic, gory or discriminatory will not be tolerated and offending players will be banned. If you have a problem with other cultures, the game provides other legitimate features with which to express your disapproval; but don\'t be surprised when they shoot back!</string>
-    <string name="rules3">The gameplay mechanics, features and configurations are subject to change at any time, without notice, for development purposes. All players are invited (and encouraged) to share their opinions on these matters via the Discord group.</string>
+    <string name="rules3">The gameplay mechanics, features and configurations may be changed by the server admin at any time. Share your ideas with the admin and the group!</string>
     <string name="rules4">Exploiting \"faults\" with the game rules, or other forms of \"gamesmanship\", is actively encouraged; it makes the issues easier to identify and fix!</string>
     <string name="agreement">I agree to the above, that I am solely responsible for my own actions and choice to play this game, and will exercise common sense when doing so.</string>
     <string name="noimei">Device Identity Problem</string>
-    <string name="noimei1">A unique identity could not be determined for this device, because it is either a non-cellular tablet, emulator, unsupported phone, or the "Telephony"/"Read Phone State" permission was not enabled.</string>
-    <string name="noimei2">Unfortunately, only cellular phones (or other devices that at least take a SIM card) are supported.</string>
-    <string name="noimei3">Emulator use is strictly forbidden. Registering an account with one will result in a permanent ban not only for that account, but for all devices that are determined to have shared the same IP or geographical address too! DO NOT CONTINUE if this is the case. Press \"Quit\".</string>
-    <string name="noimei4">If you are using a regular cellular phone and thus getting this message in error, please \"Quit\", check that all permissions required by this app are enabled in the app settings, and try again. Please e-mail the developer or report to the Discord group if this does not fix the problem.</string>
+    <string name="noimei1">A unique identity could not be created for this device.</string>
+    <string name="noimei2">Please close the app and open it again.</string>
+    <string name="noimei3">If the problem persists, reinstall the app or restore your account code from the settings.</string>
+    <string name="noimei4">If you keep seeing this message, ask the server admin for help.</string>
 
     <string name="gun_system">Gun System</string>
     <string name="missile_system">Cruise Missile System</string>
@@ -190,9 +190,9 @@
     <string name="state_selling_name">Selling</string>
     <string name="state_offline_name">Offline</string>
 
-    <string name="version_mismatch_minor">A software update is available.</string>
+    <string name="version_mismatch_minor">A software update is available. Ask the server admin for the new APK.</string>
     <string name="version_mismatch_major_title">A major software update has been released.</string>
-    <string name="version_mismatch_major">The update must be installed before you can log in again. It should be available to all regions within a few hours.</string>
+    <string name="version_mismatch_major">The update must be installed before you can log in again. Ask the server admin for the new APK and install it over this one (your account is kept).</string>
     <string name="must_specify_target_map">You must specify a target. Touch locations or entities on the map to designate them as a target first.</string>
     <string name="must_specify_target_missile">You must specify a target. Touch missiles on the map to designate them as a target first.</string>
     <string name="target_out_of_range">Target out of range. You may only designate a target within the range circle.</string>
@@ -447,7 +447,7 @@
     <string name="permission_storage">Storage</string>
     <string name="permission_storage_reason">Configuration files and other game elements are cached on your device for efficiency. Launch! must be able to read and write to storage to facilitate this.</string>
     <string name="permission_location">Location</string>
-    <string name="permission_location_reason">Launch! is a location-based game that uses your device\'s GPS to place your character in the game world. The \"fine location\" permission is required for this to work.</string>
+    <string name="permission_location_reason">Launch! is a location based game that uses your device\'s GPS to place your character in the game world. Allow \"Precise\" location \"While using the app\". Background location is never used.</string>
     <string name="permission_phone">Phone State</string>
     <string name="permission_phone_reason">Your Launch! account requires a unique identity, which is securely derived from your device\'s IMEI\/MEID. The \"read phone state\" permission enables this information to be retreived.</string>
     <string name="permission_reboot">Receive Boot Completed</string>
@@ -576,4 +576,6 @@
     <string name="account_code_copied">Account code copied to the clipboard. Save it somewhere safe (e.g. send it to yourself).\n\n%s</string>
     <string name="account_restore_invalid">That is not a valid account code (it must be 64 letters/numbers 0-9 A-F).</string>
     <string name="account_restored">Account restored. The app will now close; open it again to log in.</string>
+    <string name="account_have_code">Already played on another phone? Paste your account code:</string>
+    <string name="account_restore_short">RESTORE</string>
 </resources>

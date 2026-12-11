@@ -11,21 +11,12 @@
     <string name="disclaimer2">Jogar esse jogo dirigindo, operando máquinas, pedalando ou pilotando um veículo aéreo ou marítimo pode ser ilegal e perigoso.</string>
     <string name="disclaimer3">Esteja atento às leis locais, não participe de quaisquer operações que sejam consideradas ilegais, como a entrada em propriedades sem a devida autorização.</string>
     <string name="disclaimer4">Você é responsável por suas decisões neste jogo e qualquer consequência acarretada por jogar o mesmo. Tenha uma excelente diversão, vise sua segurança, e não negligencie a de terceiros!</string>
-    <string name="privacy1">Launch! é um jogo grátis que não tem envolvimento com  questões de marketing e lucratividade, informações pessoais são tratadas com o máximo respeito. Há pretenção para que Launch! se torne um produto no futuro.</string>
-    <string name="privacy2">Uma chave unica e encriptografar é gerada para sua identificação. Outras formas de identificação são usadas para assegurar a jogabilidade e previnir manipulações do jogo como uma lista dos apps em funcionamento.</string>
     <string name="privacy3">Sua posição em tempo real será compartilhada com outros jogadores. A \"zona privativa\" é uma opção que permite selecionar e impedir que seu jogador apareça em determinada zona delimitada, serve para evitar de mostrar regiões como sua moradia, local de trabalho e regiões sensíveis. É extremamente recomendado que use essa opção antes de jogar, basta clicar na tela de registro ou acessar a tela de configurações. O símbolo dessa opção é este:</string>
-    <string name="privacy4">Todas as ações do jogo são logadas no servidor para administração, também para debugging e motivos de desenvolvimento. Caso seja requerida uma cooperação com autoridades do Reino Unido ou terceiros nomeados por ele, será feita. Em um evento improvável caso seja requerido o acesso a DATA será concedido para autoridades com fins de fazer valer as leis e para fins de interesses nacionais.</string>
-    <string name="rules1">MANIPULAR SUA LOCALIZAÇÃO (\"location spoofing\"), USO DE MULTIPLAS CONTAS E USO DE EMULADOR SÃO PROIBIDOS. COMO RESPOSTA OCORRERÁ O BANIMENTO DE SEU IP, SEM AVISO PRÉVIO, CASO ESTEJA USANDO UMA TRAPAÇA QUE MODIFICA O IMEI/MEID OU QUALQUER APLICATIVO QUE MODIFIQUE A POSIÇÃO GEOGRÁFICA PARE DE USAR OU PARE DE JOGAR!</string>
     <string name="rules2">Nomes de usuários, avatares/foto do jogador ou qualquer ofensa feita dentro do jogo seja ela violenta, difamatória, bullying, discriminatória ou  lqualquer tipo de ofensa, o jogador será banido l. Se você tem problema com outras culturas, o jogo permite o uso de outros meios para legitimar sua falta de aprovação, não se surpreenda se o fogo voltar contra, pau que bate em xico bate em francisco, tudo que vai pode voltar !</string>
-    <string name="rules3">A jogabilidade está sujeita a mudança sem nenhum aviso, se junto ao discord para obter notícias e ter comunicação com a comunidade LAUNCH!.</string>
     <string name="rules4">Explorar as falhas do jogo é encorajado, e ajudará na sua solução!</string>
 
     <string name="agreement">Eu concordo com os termos acima, que eu sou solenemente responsável por minhas ações jogando este jogo, e fazendo o uso do bom senso.</string>
     <string name="noimei">Problema De Identificação De Dispositivo</string>
-    <string name="noimei1">Não foi possível determinar uma identidade única para esse dispositivo, por ele não ser: um celular ou tablet com internet móvel, um emulador, dispositivo não suportado ou um dispositivo com o "Telefonia"/"Ler status do telefone" com permissão desabilitada. Launch! deve somente ser jogado em dispositivos móveis no estilo celular.</string>
-    <string name="noimei2">Infelizmente, somende dispositivos com SIM CARD são suportados.</string>
-    <string name="noimei3">O uso de emulador é extremamente proibido. Registrar uma conta em um resultará no banimento de todas na rede que compartilham do mesmo IP e região geográfica! NÃO CONTINUE SE ESSE FOR SEU CASO. Aperte \"Sair\".</string>
-    <string name="noimei4">Se você se enquadra nas regras, porém recebe essa mensagem como erro, certifique-se de que todas as permissões estão habilitadas, por favor aperte \"Sair\", após fechar tente novamente habilitando as permissões necessárias. Caso o erro persista mande um e-mail para o desenvolvedor ou reporte no grupo do Discord se o problema não tiver sido resolvido.</string>
 
     <string name="gun_system">Sistema de Armas</string>
     <string name="missile_system">Sistema de Míssil de Cruzeiro</string>
@@ -181,9 +172,7 @@
     <string name="state_selling_name">Vendendo</string>
     <string name="state_offline_name">Desligado</string>
 
-    <string name="version_mismatch_minor">Uma atualização do jogo está disponível, por favor visite a Google Play Store.</string>
     <string name="version_mismatch_major_title">Uma GRANDE atualização do jogo está disponível, por favor atualizar.</string>
-    <string name="version_mismatch_major">A atualização do jogo deve ser feita para poder jogar, por favor visite a Play Store e tente novamente mais tarde.</string>
     <string name="must_specify_target_map">Por favor especifique um alvo. Toque nos locais ou em entidades no mapa para designá-las como alvo.</string>
     <string name="must_specify_target_missile">Por favor especifique um alvo. Toque em um míssil para designar como alvo.</string>
     <string name="target_out_of_range">Alvo fora de alcance, só é possivel designar os alvos dentro do raio de alcance.</string>
@@ -413,7 +402,6 @@
     <string name="affiliated_with">Affiliated With:</string>
     <string name="alliances_affiliate_title">The following alliances wish to affiliate with %1$s</string>
 
-    <string name="noimei5">Alternatively, press \"Generate Identity\" to create a restricted, non-supported and non-recoverable tablet account.</string>
     <string name="imei_generate">GENERATE IDENTITY</string>
 
     <string name="confirm_reject_affiliation">Reject affiliation proposal from %1$s?</string>
@@ -435,15 +423,11 @@
     <string name="permission_vibrate">Vibrate</string>
     <string name="permission_vibrate_reason">Launch! offers optional vibration to accompany \"under attack\" warnings.</string>
     <string name="permission_storage">Storage</string>
-    <string name="permission_storage_reason">Configuration files and other game elements are cached on your device for efficiency. Launch! must be able to read and write to storage to facilitate this.</string>
     <string name="permission_location">Location</string>
-    <string name="permission_location_reason">Launch! is a location-based game that uses your device\'s GPS to place your character in the game world. The \"fine location\" permission is required for this to work.</string>
     <string name="permission_phone">Phone State</string>
-    <string name="permission_phone_reason">Your Launch! account requires a unique identity, which is securely derived from your device\'s IMEI\/MEID. The \"read phone state\" permission enables this information to be retreived.</string>
     <string name="permission_reboot">Receive Boot Completed</string>
     <string name="permission_reboot_reason">Launch! raises optional \"under attack\" notifications. This permission enables the threat checking service to automatically re-enable itself after a reboot.</string>
 
-    <string name="permissions_enable">Press the button below to show prompts asking you to enable the permissions. If this doesn\'t work, you will need to enable the permissions in Android Settings \> Apps \> Launch! \> Permissions</string>
     <string name="button_enable_permissions">ENABLE PERMISSIONS</string>
 
     <string name="notification_channel_name">Under attack alerts</string>

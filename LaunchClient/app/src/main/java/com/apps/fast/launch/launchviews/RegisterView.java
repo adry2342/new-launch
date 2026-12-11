@@ -69,6 +69,16 @@ public class RegisterView extends LaunchView
             }
         });
 
+        findViewById(R.id.btnRestoreAccountRegister).setOnClickListener(new OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                Utilities.DismissKeyboard(activity, activity.getCurrentFocus());
+                activity.RestoreAccount(((TextView)findViewById(R.id.txtRestoreAccountRegister)).getText().toString());
+            }
+        });
+
         btnRegister.setOnClickListener(new OnClickListener()
         {
             @Override
