@@ -402,6 +402,9 @@
 
     <string name="theme">Theme: %1$s</string>
     <string name="select_theme">Select theme</string>
+    <string name="language">Language: %1$s</string>
+    <string name="select_language">Select language</string>
+    <string name="language_system">Phone language</string>
 
     <string name="tutorial_welcome">Welcome, commander. Would you like a tutorial?</string>
 

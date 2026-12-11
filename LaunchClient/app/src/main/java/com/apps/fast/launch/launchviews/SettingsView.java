@@ -63,6 +63,7 @@ public class SettingsView extends LaunchView
     private TextView txtDefaultZoom;
 
     private TextView btnTheme;
+    private TextView btnLanguage;
 
     private TextView txtRenamePlayer;
     private EditText txtNameEdit;
@@ -122,6 +123,7 @@ public class SettingsView extends LaunchView
         txtDefaultZoom = findViewById(R.id.txtDefaultZoom);
 
         btnTheme = findViewById(R.id.btnTheme);
+        btnLanguage = findViewById(R.id.btnLanguage);
 
         txtRenamePlayer = findViewById(R.id.txtRenamePlayer);
         txtNameEdit = findViewById(R.id.txtNameEdit);
@@ -466,6 +468,39 @@ public class SettingsView extends LaunchView
             }
         });
 
+        //New Launch: language selector, same pattern as the theme selector.
+        final String[] languageNames = ClientDefs.LanguageNames.clone();
+        languageNames[0] = context.getString(R.string.language_system);
+        btnLanguage.setText(context.getString(R.string.language, languageNames[GetLanguageIndex()]));
+
+        btnLanguage.setOnClickListener(new OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                AlertDialog.Builder builder = new AlertDialog.Builder(context);
+                builder.setTitle(context.getString(R.string.select_language));
+
+                builder.setSingleChoiceItems(languageNames, GetLanguageIndex(), new DialogInterface.OnClickListener()
+                {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i)
+                    {
+                        //Like the theme, this is saved and applied on change.
+                        SharedPreferences.Editor editor = context.getSharedPreferences(ClientDefs.SETTINGS, Context.MODE_PRIVATE).edit();
+                        editor.putString(ClientDefs.SETTINGS_LANGUAGE, ClientDefs.LanguageCodes[i]);
+                        editor.commit();
+                        dialogInterface.dismiss();
+                        SaveSettings();
+
+                        activity.recreate();
+                    }
+                });
+
+                builder.show();
+            }
+        });
+
         if(game.GetInteractionReady())
         {
             txtNameEdit.setText(game.GetOurPlayer().GetName());
@@ -538,7 +573,20 @@ public class SettingsView extends LaunchView
     {
     }
 
-    public void SaveSettings()
+private int GetLanguageIndex()
+    {
+        String strCode = context.getSharedPreferences(ClientDefs.SETTINGS, Context.MODE_PRIVATE).getString(ClientDefs.SETTINGS_LANGUAGE, "");
+
+        for(int i = 0; i < ClientDefs.LanguageCodes.length; i++)
+        {
+            if(ClientDefs.LanguageCodes[i].equals(strCode))
+                return i;
+        }
+
+        return 0;
+    }
+
+        public void SaveSettings()
     {
         if(lNotificationInterval < ClientDefs.SETTINGS_NOTIFICATION_MINUTES_DEFAULT)
         {

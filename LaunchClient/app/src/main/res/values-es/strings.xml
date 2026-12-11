@@ -402,6 +402,9 @@
 
     <string name="theme">Tema: %1$s</string>
     <string name="select_theme">Elegir tema</string>
+    <string name="language">Idioma: %1$s</string>
+    <string name="select_language">Elegir idioma</string>
+    <string name="language_system">Idioma del móvil</string>
 
     <string name="tutorial_welcome">Bienvenido, comandante. ¿Quieres un tutorial?</string>
 

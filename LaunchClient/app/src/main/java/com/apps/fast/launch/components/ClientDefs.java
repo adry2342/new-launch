@@ -43,6 +43,7 @@ public class ClientDefs
     public static final String SETTINGS_DISABLE_AUDIO = "DisableAudio";
     public static final String SETTINGS_CLUSTERING = "Clustering";
     public static final String SETTINGS_THEME = "Theme";
+    public static final String SETTINGS_LANGUAGE = "Language"; //New Launch: "" = phone language.
     public static final String SETTINGS_MAP_SATELLITE = "Satellite";
     public static final String SETTINGS_ZOOM_LEVEL = "ZoomLevel";
 
@@ -98,6 +99,10 @@ public class ClientDefs
         "Launch",
         "Boring"
     };
+
+    //New Launch: languages. Codes match the res/values-xx folders ("" = phone language).
+    public static final String[] LanguageCodes = new String[] { "", "es", "en", "pt", "ru", "in" };
+    public static final String[] LanguageNames = new String[] { null, "Español", "English", "Português", "Русский", "Bahasa Indonesia" };
 
     //External applications and links
     public static final String DISCORD_URL = "https://discord.gg/9cPZjwm";

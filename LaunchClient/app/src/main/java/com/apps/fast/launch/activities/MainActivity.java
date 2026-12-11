@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Point;
 import android.net.Uri;
@@ -71,6 +73,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -215,6 +218,20 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
     //Player stuff visibility. To control the amount of Google maps-drawn stuff.
     private Map<Integer, Boolean> PlayerVisibilities = new ConcurrentHashMap();
     private Map<Integer, Boolean> CustomVisibilities = new ConcurrentHashMap();
+
+    /**
+     * New Launch: apply the language chosen in settings ("" = phone language).
+     */
+    @Override
+    protected void attachBaseContext(Context newBase)
+    {
+        String strLanguage = newBase.getSharedPreferences(ClientDefs.SETTINGS, Context.MODE_PRIVATE).getString(ClientDefs.SETTINGS_LANGUAGE, "");
+        Locale locale = strLanguage.isEmpty() ? Resources.getSystem().getConfiguration().getLocales().get(0) : new Locale(strLanguage);
+        Locale.setDefault(locale);
+        Configuration config = new Configuration(newBase.getResources().getConfiguration());
+        config.setLocale(locale);
+        super.attachBaseContext(newBase.createConfigurationContext(config));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState)

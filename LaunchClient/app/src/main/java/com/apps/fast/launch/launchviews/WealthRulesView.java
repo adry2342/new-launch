@@ -656,7 +656,8 @@ public class WealthRulesView extends LaunchView
                                     });
 
                                     txtLoneWolfVal.setText(TextUtilities.GetCurrencyString(config.GetHourlyBonusLoneWolf()));
-                                    if(nearestPlayer.GetPosition().DistanceTo(ourPlayer.GetPosition()) > config.GetLoneWolfDistance())
+                                    //New Launch: nearestPlayer is null when we are the only active player (crashed the app).
+                                    if(nearestPlayer == null || nearestPlayer.GetPosition().DistanceTo(ourPlayer.GetPosition()) > config.GetLoneWolfDistance())
                                     {
                                         lytBonusLoneWolf.setBackground(Utilities.DrawableFromAttr(context, R.attr.DetailButtonDrawableNormal));
                                         txtLoneWolfVal.setTextColor(Utilities.ColourFromAttr(context, R.attr.GoodColour));
@@ -674,7 +675,7 @@ public class WealthRulesView extends LaunchView
                                         @Override
                                         public void onClick(View view)
                                         {
-                                            activity.ShowBasicOKDialog(context.getString(R.string.bonus_lone_wolf_description, TextUtilities.GetDistanceStringFromKM(config.GetLoneWolfDistance()), finalNearestPlayer.GetName(), TextUtilities.GetDistanceStringFromKM(finalFltNearestPlayerDistance)));
+                                            activity.ShowBasicOKDialog(context.getString(R.string.bonus_lone_wolf_description, TextUtilities.GetDistanceStringFromKM(config.GetLoneWolfDistance()), finalNearestPlayer == null ? "-" : finalNearestPlayer.GetName(), finalNearestPlayer == null ? "-" : TextUtilities.GetDistanceStringFromKM(finalFltNearestPlayerDistance)));
                                         }
                                     });
 
