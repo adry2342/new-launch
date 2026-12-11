@@ -1456,6 +1456,10 @@ public class LaunchClientGame extends LaunchGame implements LaunchClientGameInte
     @Override
     public void SnapshotFinish()
     {
+        //New Launch: never commit containers that were not created by SnapshotBegin.
+        if(NewMissiles == null || NewPlayers == null)
+            return;
+        
         //Commit newly populated containers.
         Players = NewPlayers;
         Missiles = NewMissiles;

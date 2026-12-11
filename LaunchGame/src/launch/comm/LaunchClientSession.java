@@ -64,6 +64,11 @@ public class LaunchClientSession extends LaunchSession
     private boolean bDownloadingMissingConfig = false;
     
     private boolean bReceivingSnapshot = false;
+
+    //New Launch: commands are dispatched on separate threads, so SnapshotComplete could be handled before SnapshotBegin
+    //(e.g. empty game over a real network) and crash the client. Complete now waits until Begin has been handled.
+    private final Object snapshotLock = new Object();
+    private boolean bSnapshotBegun = false;
     
     private int lOurPlayerID;
     
@@ -542,14 +547,38 @@ public class LaunchClientSession extends LaunchSession
             
             case SnapshotBegin:
             {
-                bReceivingSnapshot = true;
-                gameInterface.SnapshotBegin();
-                gameInterface.SetLatency(Defs.LATENCY_DISCONNECTED);
+                synchronized(snapshotLock)
+                {
+                    bReceivingSnapshot = true;
+                    gameInterface.SnapshotBegin();
+                    gameInterface.SetLatency(Defs.LATENCY_DISCONNECTED);
+                    bSnapshotBegun = true;
+                    snapshotLock.notifyAll();
+                }
             }
             break;
             
             case SnapshotComplete:
             {
+                synchronized(snapshotLock)
+                {
+                    long oWaitUntil = System.currentTimeMillis() + 10000;
+                    
+                    while(!bSnapshotBegun && System.currentTimeMillis() < oWaitUntil)
+                    {
+                        try { snapshotLock.wait(500); } catch(InterruptedException ex) { break; }
+                    }
+                    
+                    if(!bSnapshotBegun)
+                    {
+                        //Begin never arrived; drop this snapshot rather than crash.
+                        tobComm.ObjectSyncCancel();
+                        break;
+                    }
+                    
+                    bSnapshotBegun = false;
+                }
+                
                 //Just flush the sync buffer and process the objects. We will ack once the thread has processed them all.
                 tobComm.ObjectSyncFlush();
             }
