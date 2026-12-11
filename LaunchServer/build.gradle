@@ -1,0 +1,30 @@
+plugins {
+    id 'application'
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src', '../TobComm/src', '../LaunchGame/src']
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+application {
+    mainClass = 'launchserver.Main'
+    applicationName = 'launch-server'
+}
+
+jar {
+    archiveFileName = 'LaunchServer.jar'
+    manifest { attributes 'Main-Class': 'launchserver.Main' }
+}
