@@ -568,4 +568,12 @@
     <string name="permission_notifications">Notifications (optional)</string>
     <string name="permission_notifications_reason">Lets Launch! warn you with an air raid alert when missiles are heading your way while the app is closed.</string>
     <string name="button_open_app_settings">OPEN APP SETTINGS</string>
+    <string name="account_backup_title">Account backup</string>
+    <string name="account_backup_help">Your account lives in this app. Copy your account code and keep it safe: paste it here on a new phone (or after reinstalling) to get your player back.</string>
+    <string name="account_copy_code">COPY ACCOUNT CODE</string>
+    <string name="account_restore_hint">Paste an account code to restore</string>
+    <string name="account_restore">RESTORE ACCOUNT</string>
+    <string name="account_code_copied">Account code copied to the clipboard. Save it somewhere safe (e.g. send it to yourself).\n\n%s</string>
+    <string name="account_restore_invalid">That is not a valid account code (it must be 64 letters/numbers 0-9 A-F).</string>
+    <string name="account_restored">Account restored. The app will now close; open it again to log in.</string>
 </resources>

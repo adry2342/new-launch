@@ -132,6 +132,46 @@ public class SettingsView extends LaunchView
 
         lytDebug = findViewById(R.id.lytDebug);
 
+        //New Launch: account backup/restore (the identity is a random key stored only on this phone).
+        findViewById(R.id.btnCopyAccount).setOnClickListener(new OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                String strCode = Utilities.GetIdentityString(context);
+                android.content.ClipboardManager clipboard = (android.content.ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("New Launch account", strCode));
+                activity.ShowBasicOKDialog(context.getString(R.string.account_code_copied, strCode));
+            }
+        });
+
+        findViewById(R.id.btnRestoreAccount).setOnClickListener(new OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                String strCode = ((EditText) findViewById(R.id.txtRestoreAccount)).getText().toString();
+
+                if(Utilities.SetIdentityString(context, strCode))
+                {
+                    activity.ShowBasicOKDialog(context.getString(R.string.account_restored));
+                    postDelayed(new Runnable()
+                    {
+                        @Override
+                        public void run()
+                        {
+                            activity.finishAndRemoveTask();
+                            Runtime.getRuntime().exit(0);
+                        }
+                    }, 3000);
+                }
+                else
+                {
+                    activity.ShowBasicOKDialog(context.getString(R.string.account_restore_invalid));
+                }
+            }
+        });
+
         SharedPreferences sharedPreferences = context.getSharedPreferences(ClientDefs.SETTINGS, Context.MODE_PRIVATE);
 
         strURL = sharedPreferences.getString(ClientDefs.SETTINGS_SERVER_URL, ClientDefs.SETTINGS_SERVER_URL_DEFAULT);

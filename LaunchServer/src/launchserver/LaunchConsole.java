@@ -107,6 +107,18 @@ public class LaunchConsole
         try
         {
             String strInput = br.readLine();
+
+            if(strInput == null)
+            {
+                //New Launch: stdin closed (running as a service). Don't spin; just idle.
+                Thread.sleep(1000);
+                return;
+            }
+
+            strInput = strInput.trim();
+
+            if(strInput.isEmpty())
+                return;
             
             String args[] = strInput.toLowerCase().split(" ");
             String argsOrigCase[] = strInput.split(" ");

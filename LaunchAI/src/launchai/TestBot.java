@@ -122,6 +122,31 @@ public class TestBot implements LaunchClientAppInterface
                 game.PurchaseInterceptors(lSite, (byte)0, ParseTypes(arg));
             }
             break;
+            case "join":
+            case "war":
+            {
+                launch.game.Alliance found = null;
+                for(launch.game.Alliance a : game.GetAlliances())
+                    if(a.GetName().equalsIgnoreCase(arg)) found = a;
+                if(found == null) { Log("  FAIL no alliance " + arg); lFailed++; break; }
+                bBusy = true;
+                if(cmd.equals("join")) game.JoinAlliance(found.GetID()); else game.DeclareWar(found.GetID());
+            }
+            break;
+            case "accept":
+            {
+                Player p = null;
+                for(Player x : game.GetPlayers()) if(x.GetName().equalsIgnoreCase(arg)) p = x;
+                if(p == null) { Log("  FAIL no player " + arg); lFailed++; break; }
+                bBusy = true;
+                game.AcceptJoin(p.GetID());
+            }
+            break;
+            case "alliances":
+                for(launch.game.Alliance a : game.GetAlliances())
+                    Log("  ALLIANCE " + a.GetID() + " " + a.GetName());
+                Log("  our alliance id=" + us.GetAllianceMemberID() + " joining=" + us.GetAllianceJoiningID() + " wars=" + game.GetTreaties().size());
+                break;
             case "buildcms": bBusy = true; game.ConstructMissileSite(false); break;
             case "buildsam": bBusy = true; game.ConstructSAMSite(); break;
             case "buildsentry": bBusy = true; game.ConstructSentryGun(); break;

@@ -111,6 +111,21 @@ public class LaunchServer implements LaunchServerAppInterface, GameLoadSaveListe
         else
         {
             game.StartServices();
+
+            //New Launch: save the game if the process is stopped by the OS (systemctl stop/restart, VPS reboot).
+            final LaunchServerGame gameRef = game;
+            Runtime.getRuntime().addShutdownHook(new Thread(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    if(gameRef.GetRunning())
+                    {
+                        LaunchLog.Log(APPLICATION, LOG_NAME, "Shutdown signal received. Saving...");
+                        gameRef.ShutDown();
+                    }
+                }
+            }));
             
             LaunchLog.Log(APPLICATION, LOG_NAME, "...We're running.");
             

@@ -474,4 +474,12 @@
     <string name="permission_notifications">Notificaciones (opcional)</string>
     <string name="permission_notifications_reason">Permite que Launch! te avise con una alarma antiaérea cuando vayan misiles hacia ti aunque la app esté cerrada.</string>
     <string name="button_open_app_settings">ABRIR AJUSTES DE LA APP</string>
+    <string name="account_backup_title">Copia de seguridad de la cuenta</string>
+    <string name="account_backup_help">Tu cuenta vive dentro de esta app. Copia tu código de cuenta y guárdalo: pégalo aquí en un móvil nuevo (o tras reinstalar) para recuperar tu jugador.</string>
+    <string name="account_copy_code">COPIAR CÓDIGO DE CUENTA</string>
+    <string name="account_restore_hint">Pega un código de cuenta para restaurarla</string>
+    <string name="account_restore">RESTAURAR CUENTA</string>
+    <string name="account_code_copied">Código de cuenta copiado al portapapeles. Guárdalo en un sitio seguro (por ejemplo, envíatelo a ti mismo).\n\n%s</string>
+    <string name="account_restore_invalid">Ese código no es válido (deben ser 64 caracteres 0-9 A-F).</string>
+    <string name="account_restored">Cuenta restaurada. La app se cerrará; ábrela de nuevo para entrar.</string>
 </resources>
