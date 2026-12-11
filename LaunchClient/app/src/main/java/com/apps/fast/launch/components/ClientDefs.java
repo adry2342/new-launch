@@ -60,8 +60,9 @@ public class ClientDefs
     //Defaults.
 
     /* Live */
-    public static final String SETTINGS_SERVER_URL_DEFAULT = "77.68.17.204";
-    public static int GetDefaultServerPort() { return 30069; }
+    //New Launch: the default server comes from the build (debug = PC via emulator, release = our VPS).
+    public static final String SETTINGS_SERVER_URL_DEFAULT = com.apps.fast.launch.BuildConfig.DEFAULT_SERVER;
+    public static int GetDefaultServerPort() { return com.apps.fast.launch.BuildConfig.DEFAULT_PORT; }
 
     /* Debug */
     /*public static final String SETTINGS_SERVER_URL_DEFAULT = "192.168.0.54";

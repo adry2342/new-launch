@@ -471,4 +471,7 @@
     <string name="location_help">El lanzamiento está luchando para determinar su ubicación. Por favor, asegúrese de que el GPS de su dispositivo esté encendido, con alta precisión habilitada. Si ya has hecho esto, intenta sacar tu dispositivo fuera o cerca de una ventana.</string>
 
     <string name="debug">Depurar</string>
+    <string name="permission_notifications">Notificaciones (opcional)</string>
+    <string name="permission_notifications_reason">Permite que Launch! te avise con una alarma antiaérea cuando vayan misiles hacia ti aunque la app esté cerrada.</string>
+    <string name="button_open_app_settings">ABRIR AJUSTES DE LA APP</string>
 </resources>

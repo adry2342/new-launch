@@ -525,6 +525,11 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
             }
 
             case PERMISSIONS:
+            {
+                PermissionsMaybeGranted();
+            }
+            break;
+
             case DISCLAIMER:
             case IDENTITY_WARNING:
             case CANT_LOG_IN:
@@ -626,6 +631,15 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
 
     public void GoToGame()
     {
+        //Android 13+: ask once for notification permission so "under attack" alerts can be shown.
+        SharedPreferences prefs = getSharedPreferences(ClientDefs.SETTINGS, MODE_PRIVATE);
+
+        if (!Utilities.NotificationPermissionGranted(this) && !prefs.getBoolean("AskedNotifications", false))
+        {
+            prefs.edit().putBoolean("AskedNotifications", true).apply();
+            androidx.core.app.ActivityCompat.requestPermissions(this, new String[] { "android.permission.POST_NOTIFICATIONS" }, 2);
+        }
+
         //Present login/register view.
         interactionMode = InteractionMode.SPLASH;
         game.SetDeviceID(Utilities.GetEncryptedDeviceID(this), Utilities.GetDeviceName(), Utilities.GetProcessName(this));
@@ -652,12 +666,23 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
     {
         if (interactionMode == InteractionMode.PERMISSIONS)
         {
-            ((PermissionsView) CurrentView).PermissionsUpdated();
+            PermissionsMaybeGranted();
+        }
+    }
 
-            if (Utilities.CheckPermissions(this))
-            {
-                CheckDisclaimer();
-            }
+    /**
+     * Called after a permission request returns (or the user came back from the app settings page).
+     */
+    public void PermissionsMaybeGranted()
+    {
+        if (CurrentView instanceof PermissionsView)
+        {
+            ((PermissionsView) CurrentView).PermissionsUpdated();
+        }
+
+        if (interactionMode == InteractionMode.PERMISSIONS && Utilities.CheckPermissions(this))
+        {
+            CheckDisclaimer();
         }
     }
 
@@ -2142,11 +2167,13 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data)
     {
+        super.onActivityResult(requestCode, resultCode, data);
+
         switch (requestCode)
         {
             case ClientDefs.ACTIVITY_REQUEST_CODE_AVATAR_IMAGE:
             {
-                if (resultCode == Activity.RESULT_OK)
+                if (resultCode == Activity.RESULT_OK && CurrentView instanceof UploadAvatarView)
                 {
                     ((UploadAvatarView) CurrentView).ImageActivityResult(data);
                 }
@@ -2155,7 +2182,7 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
 
             case ClientDefs.ACTIVITY_REQUEST_CODE_AVATAR_CAMERA:
             {
-                if (resultCode == Activity.RESULT_OK)
+                if (resultCode == Activity.RESULT_OK && CurrentView instanceof UploadAvatarView)
                 {
                     ((UploadAvatarView) CurrentView).CameraActivityResult(data);
                 }

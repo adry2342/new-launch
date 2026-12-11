@@ -28,6 +28,10 @@ public class LaunchAlertWorker extends Worker
             Utilities.DebugLog(context, "AlertService", "Main activity not running. Firing notification service handler.");
             NotificationServiceHandler handler = new NotificationServiceHandler(context);
             handler.Start();
+
+            //Block (on WorkManager's background thread) until the server has answered, or 20 seconds pass.
+            if(!handler.WaitForFinish(20000))
+                handler.Finish();
         }
 
         return Result.success();

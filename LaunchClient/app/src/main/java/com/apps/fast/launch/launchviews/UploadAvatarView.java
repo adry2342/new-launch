@@ -80,7 +80,7 @@ public class UploadAvatarView extends LaunchView
             public void onClick(View view)
             {
                 //Select image activity for avatar view.
-                Intent intent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.setType("image/*");
                 activity.startActivityForResult(Intent.createChooser(intent, "Select File"), ClientDefs.ACTIVITY_REQUEST_CODE_AVATAR_IMAGE);
             }
@@ -136,17 +136,36 @@ public class UploadAvatarView extends LaunchView
 
     public void ImageActivityResult(Intent data)
     {
+        //Scoped storage (Android 10+): read the picked image through the ContentResolver, never via a file path.
+        if(data == null || data.getData() == null)
+            return;
+
         Uri uri = data.getData();
+        Bitmap bitmap = null;
 
-        CursorLoader cursorLoader = new CursorLoader(context, uri, new String[] { MediaStore.MediaColumns.DATA }, null, null, null);
-        Cursor cursor = cursorLoader.loadInBackground();
-        cursor.moveToFirst();
+        try
+        {
+            //First pass: read the size only, so huge camera photos can be downsampled and don't run out of memory.
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            java.io.InputStream in = context.getContentResolver().openInputStream(uri);
+            BitmapFactory.decodeStream(in, null, bounds);
+            if(in != null) in.close();
 
-        String selectedImagePath = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATA));
+            int lSample = 1;
+            while(bounds.outWidth / (lSample * 2) >= 512 && bounds.outHeight / (lSample * 2) >= 512)
+                lSample *= 2;
 
-        BitmapFactory.Options options = new BitmapFactory.Options();
-
-        Bitmap bitmap = BitmapFactory.decodeFile(selectedImagePath, options);
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inSampleSize = lSample;
+            in = context.getContentResolver().openInputStream(uri);
+            bitmap = BitmapFactory.decodeStream(in, null, options);
+            if(in != null) in.close();
+        }
+        catch(Exception ex)
+        {
+            bitmap = null;
+        }
 
         if(bitmap != null)
         {
@@ -167,6 +186,9 @@ public class UploadAvatarView extends LaunchView
 
     public void CameraActivityResult(Intent data)
     {
+        if(data == null || data.getExtras() == null)
+            return;
+
         Bitmap photo = (Bitmap) data.getExtras().get("data");
 
         if(photo != null)

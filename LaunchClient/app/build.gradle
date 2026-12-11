@@ -16,6 +16,13 @@ if (mapsPropsFile.exists()) {
     mapsPropsFile.withInputStream { mapsProps.load(it) }
 }
 
+// Public game server address for release builds: keystore/server.properties (SERVER_ADDRESS=..., SERVER_PORT=...).
+def serverPropsFile = file('../../../keystore/server.properties')
+def serverProps = new Properties()
+if (serverPropsFile.exists()) {
+    serverPropsFile.withInputStream { serverProps.load(it) }
+}
+
 android {
     namespace 'com.apps.fast.launch'
     compileSdk 36
@@ -42,10 +49,15 @@ android {
 
     buildTypes {
         release {
+            buildConfigField "String", "DEFAULT_SERVER", "\"${serverProps.getProperty('SERVER_ADDRESS', '127.0.0.1')}\""
+            buildConfigField "int", "DEFAULT_PORT", "${serverProps.getProperty('SERVER_PORT', '30069')}"
             minifyEnabled false
             signingConfig signingConfigs.release
         }
         debug {
+            // 10.0.2.2 is the host PC as seen from the Android emulator.
+            buildConfigField "String", "DEFAULT_SERVER", "\"10.0.2.2\""
+            buildConfigField "int", "DEFAULT_PORT", "30069"
             // Debug builds are signed with the release key too, so the same Maps key works everywhere.
             signingConfig signingConfigs.release
         }

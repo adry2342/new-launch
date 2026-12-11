@@ -178,7 +178,7 @@ public class LaunchAlertManager
         else
             notificationBuilder.setContentText(context.getString(R.string.notification_text));
 
-        notificationBuilder.setContentIntent(PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class), 0));
+        notificationBuilder.setContentIntent(PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         notificationBuilder.setAutoCancel(true);
 
         NotificationManager notificationManager = (NotificationManager)context.getSystemService(Context.NOTIFICATION_SERVICE);

@@ -3,13 +3,13 @@ package com.apps.fast.launch.components;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Environment;
 import android.os.IBinder;
 import androidx.core.content.ContextCompat;
-import android.telephony.TelephonyManager;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -79,66 +79,49 @@ public class Utilities
 
     public static boolean DeviceHasValidID(Context context)
     {
-        SharedPreferences sharedPreferences = context.getSharedPreferences(ClientDefs.SETTINGS, context.MODE_PRIVATE);
-        String strLastIdentity = sharedPreferences.getString(ClientDefs.SETTINGS_IDENTITY_STORED, "");
-        if (!strLastIdentity.equals(""))
+        //New Launch: IMEI access is forbidden since Android 10. Every install gets a random 256-bit identity instead,
+        //created once and kept in the app's private settings (it can be exported/imported from Settings).
+        SharedPreferences sharedPreferences = context.getSharedPreferences(ClientDefs.SETTINGS, Context.MODE_PRIVATE);
+
+        if (sharedPreferences.getString(ClientDefs.SETTINGS_IDENTITY_STORED, "").equals(""))
         {
-            return true;
+            CreateRandomDeviceID(context);
         }
 
-        //Tablet check.
-        String strPhoneNumber = ((TelephonyManager)context.getSystemService(Context.TELEPHONY_SERVICE)).getLine1Number();
-        if (strPhoneNumber == null)
-        {
-            return false;
-        }
-
-        //IMEI/MEID checks.
-        try
-        {
-            String strDeviceID = ((TelephonyManager)context.getSystemService(context.TELEPHONY_SERVICE)).getDeviceId();
-
-            if(DeviceIdentityCheck(strDeviceID))
-            {
-                return true;
-            }
-        }
-        catch (Exception ex)
-        {
-            return false;
-        }
-
-        return false;
+        return !sharedPreferences.getString(ClientDefs.SETTINGS_IDENTITY_STORED, "").equals("");
     }
 
     public static byte[] GetEncryptedDeviceID(Context context)
     {
-        SharedPreferences sharedPreferences = context.getSharedPreferences(ClientDefs.SETTINGS, context.MODE_PRIVATE);
+        SharedPreferences sharedPreferences = context.getSharedPreferences(ClientDefs.SETTINGS, Context.MODE_PRIVATE);
 
-        String strLastIdentity = sharedPreferences.getString(ClientDefs.SETTINGS_IDENTITY_STORED, "");
-        if (!strLastIdentity.equals(""))
+        if (sharedPreferences.getString(ClientDefs.SETTINGS_IDENTITY_STORED, "").equals(""))
         {
-            return Security.HexStringToBytes(strLastIdentity);
+            CreateRandomDeviceID(context);
         }
 
-        //We don't yet have a stored ID. Get one and store it.
-        byte[] cDeviceID = new byte[Security.SHA256_SIZE];
+        return Security.HexStringToBytes(sharedPreferences.getString(ClientDefs.SETTINGS_IDENTITY_STORED, ""));
+    }
 
-        try
-        {
-            String strDeviceID = ((TelephonyManager) context.getSystemService(context.TELEPHONY_SERVICE)).getDeviceId();
-            cDeviceID = Security.GetSHA256(strDeviceID.getBytes());
+    /** The account identity as a hex string, for backing it up. */
+    public static String GetIdentityString(Context context)
+    {
+        return Security.BytesToHexString(GetEncryptedDeviceID(context));
+    }
 
-            SharedPreferences.Editor editor = context.getSharedPreferences(ClientDefs.SETTINGS, Context.MODE_PRIVATE).edit();
-            editor.putString(ClientDefs.SETTINGS_IDENTITY_STORED, Security.BytesToHexString(cDeviceID));
-            editor.commit();
-        }
-        catch (Exception ex)
-        {
-            ex.printStackTrace();
-        }
+    /** Restore an account identity backed up from another phone. Returns false if the text isn't a valid identity. */
+    public static boolean SetIdentityString(Context context, String strIdentity)
+    {
+        String strClean = strIdentity.trim().toUpperCase().replaceAll("[^0-9A-F]", "");
 
-        return cDeviceID;
+        if(strClean.length() != Security.SHA256_SIZE * 2)
+            return false;
+
+        SharedPreferences.Editor editor = context.getSharedPreferences(ClientDefs.SETTINGS, Context.MODE_PRIVATE).edit();
+        editor.putBoolean(ClientDefs.SETTINGS_IDENTITY_GENERATED, true);
+        editor.putString(ClientDefs.SETTINGS_IDENTITY_STORED, strClean);
+        editor.commit();
+        return true;
     }
 
     public static void CreateRandomDeviceID(Context context)
@@ -253,18 +236,39 @@ public class Utilities
 
     public static boolean CheckPermissions(Context context)
     {
-        if(ContextCompat.checkSelfPermission(context, Manifest.permission.INTERNET) != PERMISSION_GRANTED ||
-           ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_NETWORK_STATE) != PERMISSION_GRANTED ||
-           ContextCompat.checkSelfPermission(context, Manifest.permission.VIBRATE) != PERMISSION_GRANTED ||
-           ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PERMISSION_GRANTED ||
-           ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PERMISSION_GRANTED ||
-           ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) != PERMISSION_GRANTED ||
-           ContextCompat.checkSelfPermission(context, Manifest.permission.RECEIVE_BOOT_COMPLETED) != PERMISSION_GRANTED)
+        //Only precise location is mandatory (the game needs ~250 m accuracy). Notifications are optional.
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    public static boolean LocationPermissionGranted(Context context)
+    {
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    public static boolean NotificationPermissionGranted(Context context)
+    {
+        if (Build.VERSION.SDK_INT < 33)
+            return true;
+
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    public static String[] GetMissingPermissions(Context context)
+    {
+        List<String> Permissions = new ArrayList<>();
+
+        if (!LocationPermissionGranted(context))
         {
-            return false;
+            Permissions.add(Manifest.permission.ACCESS_FINE_LOCATION);
+            Permissions.add(Manifest.permission.ACCESS_COARSE_LOCATION);
         }
 
-        return true;
+        if (!NotificationPermissionGranted(context))
+        {
+            Permissions.add(Manifest.permission.POST_NOTIFICATIONS);
+        }
+
+        return Permissions.toArray(new String[0]);
     }
 
     public static int ColourFromAttr(Context context, int lAttrID)

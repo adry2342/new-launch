@@ -103,7 +103,7 @@ public class Defs
     /** For emulator detection. */
     public static final int SUSPICIOUSLY_LOW_PROCESS_NUMBER = 80;
     public static final int EXPECTED_DATA_DIR_LENGTH = 35;
-    public static final String DATA_DIR_SHOULD_MATCH = "com.apps.fast.launch";
+    public static final String DATA_DIR_SHOULD_MATCH = "com.newlaunch.game";
         
     public static final boolean IsMobile(byte cAuthFlags)
     {

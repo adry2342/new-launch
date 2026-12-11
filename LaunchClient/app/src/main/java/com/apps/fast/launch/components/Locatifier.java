@@ -4,6 +4,7 @@ import android.content.Context;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.os.Looper;
 import android.os.Bundle;
 
 import com.apps.fast.launch.activities.MainActivity;
@@ -59,15 +60,39 @@ public class Locatifier implements LocationListener
 
     public void Resume()
     {
-        if(bGPSAvailable)
-        {
-            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, MIN_TIME, MIN_DISTANCE, this);
-        }
+        //Re-check providers every time: the user may have switched GPS on since the app started.
+        bGPSAvailable = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        bNetworkAvailable = locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
 
-        if(bNetworkAvailable)
+        try
         {
-            locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, MIN_TIME, MIN_DISTANCE, this);
+            locationManager.removeUpdates(this);
+
+            if(bGPSAvailable)
+            {
+                locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, MIN_TIME, MIN_DISTANCE, this, Looper.getMainLooper());
+            }
+
+            if(bNetworkAvailable)
+            {
+                locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, MIN_TIME, MIN_DISTANCE, this, Looper.getMainLooper());
+            }
         }
+        catch(SecurityException ex)
+        {
+            //Location permission not granted (yet). The permissions screen will bring us back here.
+        }
+        catch(IllegalArgumentException ex)
+        {
+            //Provider vanished between the check and the request. Try again on next resume.
+        }
+    }
+
+    @Override
+    public void onProviderEnabled(String s)
+    {
+        //GPS or network location just got switched on: start listening to it straight away.
+        Resume();
     }
 
     public void Suspend()
@@ -177,12 +202,6 @@ public class Locatifier implements LocationListener
 
     @Override
     public void onStatusChanged(String s, int i, Bundle bundle)
-    {
-
-    }
-
-    @Override
-    public void onProviderEnabled(String s)
     {
 
     }

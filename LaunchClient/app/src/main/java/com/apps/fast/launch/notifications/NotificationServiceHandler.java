@@ -55,6 +55,21 @@ public class NotificationServiceHandler implements TobCommInterface
 
     private ScheduledExecutorService seCommsService;
 
+    //Lets the WorkManager worker wait until the check is done (modern Android kills the process once doWork returns).
+    private final java.util.concurrent.CountDownLatch latchFinished = new java.util.concurrent.CountDownLatch(1);
+
+    public boolean WaitForFinish(long oTimeoutMS)
+    {
+        try
+        {
+            return latchFinished.await(oTimeoutMS, TimeUnit.MILLISECONDS);
+        }
+        catch(InterruptedException ex)
+        {
+            return false;
+        }
+    }
+
     public NotificationServiceHandler(Context context)
     {
         this.context = context;
@@ -87,7 +102,8 @@ public class NotificationServiceHandler implements TobCommInterface
                                 int lPort = sharedPreferences.getInt(ClientDefs.SETTINGS_SERVER_PORT, ClientDefs.GetDefaultServerPort());
 
                                 LaunchLog.Log(SERVICES, "AlertService", String.format("(%d) Opening socket...", lInstance));
-                                socket = new Socket(InetAddress.getByName(strURL), lPort);
+                                socket = new Socket();
+                                socket.connect(new java.net.InetSocketAddress(InetAddress.getByName(strURL), lPort), TIMEOUT);
                                 state = State.CONNECTING;
                             }
                             catch (Exception ex)
@@ -141,6 +157,8 @@ public class NotificationServiceHandler implements TobCommInterface
                         {
                             try
                             {
+                                oIdleTime += TICK_RATE_ALERT_SERVICE;
+
                                 if(in.available() > 0)
                                 {
                                     oIdleTime = 0;
@@ -192,6 +210,8 @@ public class NotificationServiceHandler implements TobCommInterface
 
             socket = null;
         }
+
+        latchFinished.countDown();
     }
 
     @Override

@@ -565,4 +565,7 @@
     <string name="namereset_confirm">Reset %1$s\'s name?</string>
 
     <string name="stats">Stats</string>
+    <string name="permission_notifications">Notifications (optional)</string>
+    <string name="permission_notifications_reason">Lets Launch! warn you with an air raid alert when missiles are heading your way while the app is closed.</string>
+    <string name="button_open_app_settings">OPEN APP SETTINGS</string>
 </resources>
