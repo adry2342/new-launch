@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Environment;
 import android.os.IBinder;
-import android.support.v4.content.ContextCompat;
+import androidx.core.content.ContextCompat;
 import android.telephony.TelephonyManager;
 import android.util.TypedValue;
 import android.view.View;
@@ -34,7 +34,7 @@ import launch.utilities.LaunchLog;
 import launch.utilities.Security;
 
 import static android.content.Context.INPUT_METHOD_SERVICE;
-import static android.support.v4.content.PermissionChecker.PERMISSION_GRANTED;
+import static androidx.core.content.PermissionChecker.PERMISSION_GRANTED;
 import static launch.utilities.LaunchLog.LogType.SERVICES;
 
 /**

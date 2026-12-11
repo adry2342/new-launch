@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <dimen name="ButtonInset">6dp</dimen>
     <dimen name="TopViewHeight">64dp</dimen>
     <dimen name="ReallyBigText">50dp</dimen>
@@ -94,6 +94,7 @@
     <attr name="DetailButtonDrawableDisabled" format="reference" />
 
     <style name="AppTheme" parent="android:Theme.Holo.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
         <item name="ButtonDrawableNormal">@drawable/text_button_normal</item>
         <item name="ButtonDrawableRed">@drawable/text_button_red</item>
         <item name="ButtonDrawableGreen">@drawable/text_button_green</item>

@@ -40,4 +40,10 @@ public class LaunchClusterItem implements ClusterItem
     {
         return null;
     }
+
+    @Override
+    public Float getZIndex()
+    {
+        return null;
+    }
 }

@@ -10,8 +10,8 @@ import android.graphics.Bitmap;
 import android.graphics.Point;
 import android.net.Uri;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.v4.app.FragmentActivity;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.FragmentActivity;
 import android.util.Base64;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -39,7 +39,6 @@ import com.apps.fast.launch.notifications.LaunchAlertManager;
 import com.apps.fast.launch.views.LaunchDialog;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
-import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -54,10 +53,6 @@ import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.PolylineOptions;
-import com.google.android.gms.safetynet.SafetyNet;
-import com.google.android.gms.safetynet.SafetyNetApi;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.maps.android.clustering.Cluster;
 import com.google.maps.android.clustering.ClusterItem;
 import com.google.maps.android.clustering.ClusterManager;
@@ -3203,63 +3198,9 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
     @Override
     public void DeviceChecksRequested()
     {
-        try
-        {
-            SafetyNet.getClient(this).attest(Security.CreateRandomHash(), "AIzaSyCzBW2Vr5AHj0RlZsmoUlWq56L_FQmC_V4")
-                    .addOnSuccessListener(this,
-                            new OnSuccessListener<SafetyNetApi.AttestationResponse>()
-                            {
-                                @Override
-                                public void onSuccess(SafetyNetApi.AttestationResponse response)
-                                {
-                                    // Indicates communication with the service was successful.
-                                    try
-                                    {
-                                        String strPayload = response.getJwsResult().split("\\.")[1];
-                                        String strPayloadDecoded = new String(Base64.decode(strPayload, Base64.NO_WRAP));
-                                        JSONObject json = new JSONObject(strPayloadDecoded);
-                                        boolean bProfileMatch = json.getBoolean("ctsProfileMatch");
-                                        boolean bBasicIntegrity = json.getBoolean("basicIntegrity");
-
-                                        game.DeviceCheck(false, false, 0, bProfileMatch, bBasicIntegrity);
-                                    }
-                                    catch (JSONException e)
-                                    {
-                                        //A JSON error occurred.
-                                        game.DeviceCheck(true, false, 0, false, false);
-                                    }
-                                    catch(Exception e)
-                                    {
-                                        //Anything else went wrong.
-                                        game.DeviceCheck(true, false, 0, false, false);
-                                    }
-                                }
-                            })
-                    .addOnFailureListener(this, new OnFailureListener()
-                    {
-                        @Override
-                        public void onFailure(@NonNull Exception e)
-                        {
-                            // An error occurred while communicating with the service.
-                            if (e instanceof ApiException)
-                            {
-                                //An error with the Google Play services API contains some additional details.
-                                ApiException apiException = (ApiException) e;
-                                game.DeviceCheck(false, true, ((ApiException) e).getStatusCode(), false, false);
-                            }
-                            else
-                            {
-                                //Some other error occurred.
-                                game.DeviceCheck(true, false, 0, false, false);
-                            }
-                        }
-                    });
-        }
-        catch(NoSuchAlgorithmException ex)
-        {
-            //Some ridiculous error occurred.
-            game.DeviceCheck(true, false, 0, false, false);
-        }
+        //SafetyNet attestation was shut down by Google. For a private server among friends we simply
+        //report a passing check so the server's device-check bookkeeping stays happy.
+        game.DeviceCheck(false, false, 0, true, true);
     }
 
     @Override

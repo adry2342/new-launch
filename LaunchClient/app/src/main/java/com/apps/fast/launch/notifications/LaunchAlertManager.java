@@ -10,7 +10,7 @@ import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
-import android.support.v4.app.NotificationCompat;
+import androidx.core.app.NotificationCompat;
 
 import com.apps.fast.launch.R;
 import com.apps.fast.launch.activities.MainActivity;
@@ -88,7 +88,7 @@ public class LaunchAlertManager
      */
     private static void StopServices(Context context)
     {
-        WorkManager.getInstance().cancelAllWorkByTag(TAG);
+        WorkManager.getInstance(context).cancelAllWorkByTag(TAG);
         Utilities.DebugLog(context, "AlertService","LaunchAlertWorker stopped");
     }
 
@@ -137,7 +137,7 @@ public class LaunchAlertManager
                 .setConstraints(constraints)
                 .build();
 
-        WorkManager.getInstance().enqueue(workRequest);
+        WorkManager.getInstance(context).enqueue(workRequest);
 
         Utilities.DebugLog(context, "AlertService", "LaunchAlertWorker started");
     }

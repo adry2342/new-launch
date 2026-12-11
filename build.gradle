@@ -1,1 +1,4 @@
-// Root build for New Launch: game server, test bots and (separately) the Android client.
+// Root build for New Launch: game server, test bots and the Android client.
+plugins {
+    id 'com.android.application' version '8.13.0' apply false
+}

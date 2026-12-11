@@ -1,8 +1,8 @@
 package com.apps.fast.launch.launchviews;
 
 import android.Manifest;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.ContextCompat;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import android.view.View;
 import android.widget.TextView;
 
@@ -14,7 +14,7 @@ import java.util.List;
 
 import launch.game.LaunchClientGame;
 
-import static android.support.v4.content.PermissionChecker.PERMISSION_GRANTED;
+import static androidx.core.content.PermissionChecker.PERMISSION_GRANTED;
 
 /**
  * Created by tobster on 15/07/16.

@@ -1,7 +1,7 @@
 package com.apps.fast.launch.notifications;
 
 import android.content.Context;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 
 import com.apps.fast.launch.activities.MainActivity;
 import com.apps.fast.launch.components.Utilities;
@@ -30,6 +30,6 @@ public class LaunchAlertWorker extends Worker
             handler.Start();
         }
 
-        return Result.SUCCESS;
+        return Result.success();
     }
 }
