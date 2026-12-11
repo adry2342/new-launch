@@ -73,7 +73,7 @@ public class ClientDefs
     public static final boolean SETTINGS_NOTIFICATION_ALLIES_DEFAULT = true;
     public static final boolean SETTINGS_NOTIFICATION_DEBUG_DEFAULT = false;
     public static final int SETTINGS_UNITS_DEFAULT = 0;
-    public static final String SETTINGS_CURRENCY_DEFAULT = "£";
+    public static final String SETTINGS_CURRENCY_DEFAULT = "\u20AC"; //New Launch: euro by default
     public static final boolean SETTINGS_DISCLAIMER_ACCEPTED_DEFAULT = false;
     public static final boolean SETTINGS_DISABLE_AUDIO_DEFAULT = false;
     public static final int SETTINGS_CLUSTERING_DEFAULT = 8;
