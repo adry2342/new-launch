@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same order as values/server_messages.xml -->
+<resources>
+    <string-array name="server_message_texts" formatted="false">
+        <item>Você morreu por causa da radiação.</item>
+        <item>A torre de %1$s fez %2$s em pedaços.</item>
+        <item>A torre de %1$s abateu um míssil de %2$s.</item>
+        <item>A torre de %1$s errou um míssil de %2$s.</item>
+        <item>A torre de %1$s abateu o seu míssil.</item>
+        <item>A torre de %1$s errou o seu míssil.</item>
+        <item>A torre de %1$s errou %2$s.</item>
+        <item>%1$s chegou perto demais da torre de %2$s!</item>
+        <item>A sua torre abateu um míssil de %1$s.</item>
+        <item>A sua torre errou um míssil de %1$s.</item>
+        <item>%1$s morreu por causa da radiação.</item>
+        <item>%1$s ficou sem dinheiro e a sua %2$s foi desligada.</item>
+        <item>A sua %1$s foi desligada por falta de dinheiro.</item>
+        <item>%1$s fez %2$s abandonar o jogo de raiva!</item>
+        <item>%1$s desapareceu do jogo.</item>
+        <item>A base SAM de %1$s lançou um %2$s contra um %4$s de %3$s.</item>
+        <item>A sua base SAM disparou contra um míssil de %1$s.</item>
+        <item>A base SAM de %1$s disparou contra o seu míssil.</item>
+        <item>Um %2$s de %1$s atingiu a %4$s de %3$s: %5$s HP de dano. Foi destruída.</item>
+        <item>Um %2$s de %1$s atingiu a %4$s de %3$s: %5$s HP de dano.</item>
+        <item>Um %2$s de %1$s atingiu %3$s: %4$s HP de dano. %5$s morreu.</item>
+        <item>Um %2$s de %1$s atingiu %3$s: %4$s HP de dano.</item>
+        <item>Você foi ferido por %1$s!</item>
+        <item>Você feriu %1$s!</item>
+        <item>%1$s matou %2$s!</item>
+        <item>%1$s destruiu a sua %2$s!</item>
+        <item>%1$s danificou a sua %2$s!</item>
+        <item>Você destruiu a %2$s de %1$s!</item>
+        <item>Você danificou a %2$s de %1$s!</item>
+        <item>%1$s atacou o seu aliado %2$s!</item>
+        <item>%1$s atacou você!</item>
+        <item>O pulso eletromagnético de %1$s reiniciou a sua %2$s.</item>
+        <item>O seu pulso eletromagnético reiniciou a %2$s de %1$s.</item>
+        <item>O interceptador de %1$s perdeu o alvo.</item>
+        <item>O interceptador de %1$s abateu o próprio míssil.</item>
+        <item>O interceptador de %1$s abateu o seu míssil.</item>
+        <item>O interceptador de %1$s errou o seu míssil.</item>
+        <item>O interceptador de %1$s abateu um míssil de %2$s.</item>
+        <item>O interceptador de %1$s errou um míssil de %2$s.</item>
+        <item>O seu interceptador abateu um míssil de %1$s.</item>
+        <item>O seu interceptador errou um míssil de %1$s.</item>
+        <item>%1$s lançou um interceptador contra o seu míssil.</item>
+        <item>%1$s lançou um interceptador contra um %3$s de %2$s.</item>
+        <item>%1$s lançou um míssil %2$s.</item>
+        <item>Deem uma calorosa e explosiva recepção a %1$s, que entrou no jogo!</item>
+        <item>%1$s voltou!</item>
+        <item>%1$s recolheu %3$s: %2$s</item>
+        <item>Escombros da %2$s de %1$s.</item>
+        <item>%1$s reparou à distância uma %2$s.</item>
+        <item>%1$s reparou uma %2$s.</item>
+        <item>%1$s reparou a %3$s de %2$s.</item>
+        <item>%1$s construiu uma base de mísseis nucleares.</item>
+        <item>%1$s construiu uma base de mísseis.</item>
+        <item>%1$s construiu uma base SAM.</item>
+        <item>%1$s construiu uma torre sentinela.</item>
+        <item>%1$s construiu uma mina de minério.</item>
+        <item>%1$s comprou um sistema de mísseis.</item>
+        <item>%1$s comprou um sistema de defesa aérea.</item>
+        <item>%1$s comprou mísseis.</item>
+        <item>%1$s comprou interceptadores.</item>
+        <item>%1$s aumentou os espaços de uma base de mísseis.</item>
+        <item>%1$s aumentou os espaços de uma base SAM.</item>
+        <item>%1$s aumentou os espaços do seu sistema de mísseis.</item>
+        <item>%1$s aumentou os espaços da sua defesa aérea.</item>
+        <item>%1$s melhorou a recarga de uma base de mísseis.</item>
+        <item>%1$s melhorou a recarga de uma base SAM.</item>
+        <item>%1$s melhorou a recarga do seu sistema de mísseis.</item>
+        <item>%1$s melhorou a recarga da sua defesa aérea.</item>
+        <item>%1$s tornou nuclear uma base de mísseis.</item>
+        <item>%1$s, que não é seu aliado, construiu uma base nuclear e o pulso eletromagnético pode atingir você.</item>
+        <item>%1$s, que não é seu aliado, tornou nuclear uma base e o pulso eletromagnético pode atingir você.</item>
+        <item>%1$s renasceu.</item>
+        <item>%1$s curou-se.</item>
+        <item>%1$s está a desmontar uma %2$s.</item>
+        <item>%1$s vendeu o seu sistema de mísseis.</item>
+        <item>%1$s vendeu a sua defesa aérea.</item>
+        <item>%1$s vendeu um míssil.</item>
+        <item>%1$s vendeu um interceptador.</item>
+        <item>%2$s fundou a aliança %1$s.</item>
+        <item>%1$s pediu para entrar em %2$s.</item>
+        <item>%1$s quer entrar em %2$s. Vá à aliança para aceitar ou recusar.</item>
+        <item>%1$s entrou em %2$s e agora é seu aliado. Aprovado por %3$s.</item>
+        <item>%3$s recusou o pedido de %1$s para entrar em %2$s.</item>
+        <item>O pedido de %1$s para entrar em %2$s foi recusado.</item>
+        <item>%2$s recusou o seu pedido para entrar em %1$s.</item>
+        <item>%3$s expulsou %1$s de %2$s.</item>
+        <item>%2$s expulsou você de %1$s.</item>
+        <item>%1$s foi expulso de %2$s.</item>
+        <item>%1$s promoveu %2$s a líder de %3$s.</item>
+        <item>A sua aliança ofereceu afiliação a %1$s (por iniciativa de %2$s).</item>
+        <item>%1$s ofereceu afiliação à sua aliança (por iniciativa de %2$s).</item>
+        <item>%1$s ofereceu afiliação a %2$s (por iniciativa de %3$s).</item>
+        <item>%1$s afiliou-se a %2$s (por iniciativa de %3$s).</item>
+        <item>%1$s recusou a afiliação de %2$s e declarou guerra (por iniciativa de %3$s).</item>
+        <item>%1$s recusou a oferta de afiliação de %2$s (por iniciativa de %3$s).</item>
+        <item>%1$s declarou guerra a %2$s (por iniciativa de %3$s).</item>
+        <item>%1$s venceu a guerra contra %2$s! Cada jogador ganha %3$s</item>
+        <item>%1$s e %2$s empataram. Não há dinheiro para ninguém!</item>
+        <item>A sua aliança %1$s foi dissolvida. Motivo: %2$s.</item>
+        <item>A aliança %1$s foi dissolvida. Motivo: %2$s.</item>
+        <item>%1$s recebeu %2$s. Motivo: %3$s</item>
+        <item>O deus do Launch deu a %1$s um míssil de teste reles.</item>
+        <item>%1$s recebeu invulnerabilidade por compaixão.</item>
+        <item>%1$s foi banido por %2$s h. Motivo: %3$s</item>
+        <item>%1$s foi banido para sempre. Motivo: %2$s</item>
+        <item>%1$s foi banido para sempre.</item>
+        <item>O banimento de %1$s foi levantado.</item>
+        <item>%1$s foi banido temporariamente.</item>
+        <item>O seu avatar não cumpria as regras do jogo e foi removido.</item>
+        <item>O seu nome não cumpria as regras do jogo e foi alterado.</item>
+        <item>Você entrou em %1$s.</item>
+        <item>%1$s entrou em %2$s.</item>
+        <item>%1$s saiu de %2$s.</item>
+        <item>A aliança %1$s foi dissolvida.</item>
+    </string-array>
+    <string-array name="server_term_texts">
+        <item>base de mísseis</item>
+        <item>base SAM</item>
+        <item>torre sentinela</item>
+        <item>mina de minério</item>
+        <item>Minério</item>
+        <item>não restam jogadores</item>
+        <item>não tem líder</item>
+        <item>aniquilada</item>
+    </string-array>
+</resources>

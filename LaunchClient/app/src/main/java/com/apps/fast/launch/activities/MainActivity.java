@@ -12,6 +12,8 @@ import android.graphics.Bitmap;
 import android.graphics.Point;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import android.util.Base64;
@@ -475,6 +477,16 @@ public class MainActivity extends FragmentActivity implements OnMapReadyCallback
         ClusterManagerOreMines.setOnClusterItemClickListener(this);
         ClusterManagerLoot.setOnClusterClickListener(this);
         ClusterManagerLoot.setOnClusterItemClickListener(this);
+
+        //The cluster managers each post a replacement of the map's marker click listener when they're created. Take it back after them, otherwise players, missiles, etc can't be tapped.
+        new Handler(Looper.getMainLooper()).post(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                map.setOnMarkerClickListener(MainActivity.this);
+            }
+        });
 
         //Cause cluster managers to draw whenever the Google Maps camera goes idle.
         map.setOnCameraIdleListener(new GoogleMap.OnCameraIdleListener()

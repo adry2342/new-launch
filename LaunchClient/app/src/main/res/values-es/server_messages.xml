@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same order as values/server_messages.xml -->
+<resources>
+    <string-array name="server_message_texts" formatted="false">
+        <item>Has muerto por la radiación.</item>
+        <item>La torreta de %1$s ha hecho pedazos a %2$s.</item>
+        <item>La torreta de %1$s ha derribado un misil de %2$s.</item>
+        <item>La torreta de %1$s ha fallado contra un misil de %2$s.</item>
+        <item>La torreta de %1$s ha derribado tu misil.</item>
+        <item>La torreta de %1$s ha fallado contra tu misil.</item>
+        <item>La torreta de %1$s ha fallado contra %2$s.</item>
+        <item>¡%1$s se ha acercado demasiado a la torreta de %2$s!</item>
+        <item>Tu torreta ha derribado un misil de %1$s.</item>
+        <item>Tu torreta ha fallado contra un misil de %1$s.</item>
+        <item>%1$s ha muerto por la radiación.</item>
+        <item>%1$s se ha quedado sin dinero y se ha apagado su %2$s.</item>
+        <item>Tu %1$s se ha apagado por falta de dinero.</item>
+        <item>¡%1$s ha hecho que %2$s abandone de rabia!</item>
+        <item>%1$s ha desaparecido de la partida.</item>
+        <item>La base SAM de %1$s ha lanzado un %2$s contra un %4$s de %3$s.</item>
+        <item>Tu base SAM ha disparado contra un misil de %1$s.</item>
+        <item>La base SAM de %1$s ha disparado contra tu misil.</item>
+        <item>Un %2$s de %1$s ha impactado en la %4$s de %3$s: %5$s PV de daño. Ha quedado destruida.</item>
+        <item>Un %2$s de %1$s ha impactado en la %4$s de %3$s: %5$s PV de daño.</item>
+        <item>Un %2$s de %1$s ha alcanzado a %3$s: %4$s PV de daño. %5$s ha muerto.</item>
+        <item>Un %2$s de %1$s ha alcanzado a %3$s: %4$s PV de daño.</item>
+        <item>¡%1$s te ha herido!</item>
+        <item>¡Has herido a %1$s!</item>
+        <item>¡%1$s ha matado a %2$s!</item>
+        <item>¡%1$s ha destruido tu %2$s!</item>
+        <item>¡%1$s ha dañado tu %2$s!</item>
+        <item>¡Has destruido la %2$s de %1$s!</item>
+        <item>¡Has dañado la %2$s de %1$s!</item>
+        <item>¡%1$s ha atacado a tu aliado %2$s!</item>
+        <item>¡%1$s te ha atacado!</item>
+        <item>El pulso electromagnético de %1$s ha reiniciado tu %2$s.</item>
+        <item>Tu pulso electromagnético ha reiniciado la %2$s de %1$s.</item>
+        <item>El interceptor de %1$s ha perdido su objetivo.</item>
+        <item>El interceptor de %1$s ha derribado su propio misil.</item>
+        <item>El interceptor de %1$s ha derribado tu misil.</item>
+        <item>El interceptor de %1$s ha fallado contra tu misil.</item>
+        <item>El interceptor de %1$s ha derribado un misil de %2$s.</item>
+        <item>El interceptor de %1$s ha fallado contra un misil de %2$s.</item>
+        <item>Tu interceptor ha derribado un misil de %1$s.</item>
+        <item>Tu interceptor ha fallado contra un misil de %1$s.</item>
+        <item>%1$s ha lanzado un interceptor contra tu misil.</item>
+        <item>%1$s ha lanzado un interceptor contra un %3$s de %2$s.</item>
+        <item>%1$s ha lanzado un misil %2$s.</item>
+        <item>¡Démosle una cálida y explosiva bienvenida a %1$s, que se une a la partida!</item>
+        <item>¡%1$s ha vuelto!</item>
+        <item>%1$s ha recogido %3$s: %2$s</item>
+        <item>Escombros de la %2$s de %1$s.</item>
+        <item>%1$s ha reparado a distancia una %2$s.</item>
+        <item>%1$s ha reparado una %2$s.</item>
+        <item>%1$s ha reparado la %3$s de %2$s.</item>
+        <item>%1$s ha construido una base de misiles nucleares.</item>
+        <item>%1$s ha construido una base de misiles.</item>
+        <item>%1$s ha construido una base SAM.</item>
+        <item>%1$s ha construido una torreta centinela.</item>
+        <item>%1$s ha construido una mina de mineral.</item>
+        <item>%1$s ha comprado un sistema de misiles.</item>
+        <item>%1$s ha comprado un sistema de defensa aérea.</item>
+        <item>%1$s ha comprado misiles.</item>
+        <item>%1$s ha comprado interceptores.</item>
+        <item>%1$s ha ampliado los huecos de una base de misiles.</item>
+        <item>%1$s ha ampliado los huecos de una base SAM.</item>
+        <item>%1$s ha ampliado los huecos de su sistema de misiles.</item>
+        <item>%1$s ha ampliado los huecos de su defensa aérea.</item>
+        <item>%1$s ha mejorado la recarga de una base de misiles.</item>
+        <item>%1$s ha mejorado la recarga de una base SAM.</item>
+        <item>%1$s ha mejorado la recarga de su sistema de misiles.</item>
+        <item>%1$s ha mejorado la recarga de su defensa aérea.</item>
+        <item>%1$s ha convertido una base de misiles en nuclear.</item>
+        <item>%1$s, que no es de los tuyos, ha construido una base nuclear y su pulso electromagnético puede alcanzarte.</item>
+        <item>%1$s, que no es de los tuyos, ha convertido en nuclear una base y su pulso electromagnético puede alcanzarte.</item>
+        <item>%1$s ha reaparecido.</item>
+        <item>%1$s se ha curado.</item>
+        <item>%1$s está desmantelando una %2$s.</item>
+        <item>%1$s ha vendido su sistema de misiles.</item>
+        <item>%1$s ha vendido su defensa aérea.</item>
+        <item>%1$s ha vendido un misil.</item>
+        <item>%1$s ha vendido un interceptor.</item>
+        <item>%2$s ha fundado la alianza %1$s.</item>
+        <item>%1$s ha pedido entrar en %2$s.</item>
+        <item>%1$s quiere entrar en %2$s. Ve a la alianza para aceptar o rechazar.</item>
+        <item>%1$s ha entrado en %2$s y ahora es tu aliado. Lo ha aprobado %3$s.</item>
+        <item>%3$s ha rechazado la solicitud de %1$s para entrar en %2$s.</item>
+        <item>Se ha rechazado la solicitud de %1$s para entrar en %2$s.</item>
+        <item>%2$s ha rechazado tu solicitud para entrar en %1$s.</item>
+        <item>%3$s ha expulsado a %1$s de %2$s.</item>
+        <item>%2$s te ha expulsado de %1$s.</item>
+        <item>Han expulsado a %1$s de %2$s.</item>
+        <item>%1$s ha nombrado a %2$s líder de %3$s.</item>
+        <item>Tu alianza ha ofrecido afiliación a %1$s (por iniciativa de %2$s).</item>
+        <item>%1$s ha ofrecido afiliación a tu alianza (por iniciativa de %2$s).</item>
+        <item>%1$s ha ofrecido afiliación a %2$s (por iniciativa de %3$s).</item>
+        <item>%1$s se ha afiliado con %2$s (por iniciativa de %3$s).</item>
+        <item>%1$s ha rechazado la afiliación de %2$s y le ha declarado la guerra (por iniciativa de %3$s).</item>
+        <item>%1$s ha rechazado la oferta de afiliación de %2$s (por iniciativa de %3$s).</item>
+        <item>%1$s ha declarado la guerra a %2$s (por iniciativa de %3$s).</item>
+        <item>¡%1$s ha ganado la guerra contra %2$s! Cada jugador gana %3$s</item>
+        <item>%1$s y %2$s han empatado. ¡No hay dinero para nadie!</item>
+        <item>Tu alianza %1$s se ha disuelto. Motivo: %2$s.</item>
+        <item>La alianza %1$s se ha disuelto. Motivo: %2$s.</item>
+        <item>%1$s ha recibido %2$s. Motivo: %3$s</item>
+        <item>El dios de Launch le ha dado a %1$s un misil de pruebas cutre.</item>
+        <item>Se le ha concedido a %1$s invulnerabilidad por compasión.</item>
+        <item>%1$s ha sido expulsado %2$s h. Motivo: %3$s</item>
+        <item>%1$s ha sido expulsado para siempre. Motivo: %2$s</item>
+        <item>%1$s ha sido expulsado para siempre.</item>
+        <item>Se ha levantado la expulsión de %1$s.</item>
+        <item>%1$s ha sido expulsado temporalmente.</item>
+        <item>Tu avatar no cumplía las normas del juego y se ha quitado.</item>
+        <item>Tu nombre no cumplía las normas del juego y se ha cambiado.</item>
+        <item>Has entrado en %1$s.</item>
+        <item>%1$s ha entrado en %2$s.</item>
+        <item>%1$s ha salido de %2$s.</item>
+        <item>La alianza %1$s se ha disuelto.</item>
+    </string-array>
+    <string-array name="server_term_texts">
+        <item>base de misiles</item>
+        <item>base SAM</item>
+        <item>torreta centinela</item>
+        <item>mina de mineral</item>
+        <item>Mineral</item>
+        <item>no quedan jugadores</item>
+        <item>no tiene líder</item>
+        <item>aniquilada</item>
+    </string-array>
+</resources>

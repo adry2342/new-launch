@@ -213,8 +213,8 @@
     <string name="close_account_confirm">¿Seguro que quieres cerrar tu cuenta?\n\nTu jugador saldrá del juego y se borrará del todo pasados %1$s si no abres la app.\n\nPuedes cancelarlo abriendo la app otra vez dentro de ese plazo.\n\nTen en cuenta que tu jugador «morirá» según las reglas normales, perdiendo los puntos correspondientes, y tendrá un tiempo mínimo de reaparición de 24 horas para evitar abusos. Los jugadores que te estén atacando recibirán todos los puntos por matarte.</string>
     <string name="purchase_missile_system">¿Comprar el sistema de misiles por %1$s?</string>
     <string name="purchase_sam_system">¿Comprar el sistema de defensa aérea por %1$s?</string>
-    <string name="construct_confirm">¿Construir un %1$s en tu ubicación por %2$s?</string>
-    <string name="construct_confirm_vowel">¿Construir un %1$s en tu ubicación por %2$s?</string>
+    <string name="construct_confirm">¿Construir una %1$s en tu ubicación por %2$s?</string>
+    <string name="construct_confirm_vowel">¿Construir una %1$s en tu ubicación por %2$s?</string>
     <string name="construct_name_cms">lanzador de misiles de crucero</string>
     <string name="construct_name_ncms">silo de lanzamiento nuclear</string>
     <string name="construct_name_sam">base SAM</string>

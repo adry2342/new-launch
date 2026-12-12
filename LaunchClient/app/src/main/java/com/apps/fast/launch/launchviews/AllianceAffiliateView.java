@@ -54,6 +54,7 @@ public class AllianceAffiliateView extends LaunchView
         btnAccept = findViewById(R.id.btnAccept);
         btnReject = findViewById(R.id.btnReject);
         btnWar = findViewById(R.id.btnWar);
+        btnWar.setVisibility(GONE); //The server doesn't accept declaring war while there's an offer. Reject it first, then declare war as normal.
 
         imgAlliance.setImageBitmap(AvatarBitmaps.GetAllianceAvatar(activity, game, alliance));
         txtName.setText(alliance.GetName());

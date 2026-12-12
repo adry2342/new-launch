@@ -1047,7 +1047,7 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
                                         {
                                             MissileSystem samSystem = samSite.GetInterceptorSystem();
 
-                                            if((samSite.GetAuto() || (samSite.GetSemiAuto() && (!GetPlayerOnline(player)) || player.Destroyed())) && samSite.GetOnline() && samSystem.ReadyToFire())
+                                            if((samSite.GetAuto() || (samSite.GetSemiAuto() && (!GetPlayerOnline(player) || player.Destroyed()))) && samSite.GetOnline() && samSystem.ReadyToFire())
                                             {
                                                 for(byte cType : GetAvailableInterceptors(samSystem))
                                                 {
@@ -1406,7 +1406,7 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
             {
                 for(War war : AffectedWars)
                 {
-                    war.AddOffenceSpending(lAllianceID, lAmountPerWar);
+                    war.AddDefenceSpending(lAllianceID, lAmountPerWar);
                 }
             }
         }

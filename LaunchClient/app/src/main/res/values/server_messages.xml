@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server sends, in English. The translations in values-XX/server_messages.xml must be in this same order. First match wins. See ServerMessages.java. -->
+<resources>
+    <string-array name="server_message_originals" translatable="false" formatted="false">
+        <item>You died of radiation poisoning.</item>
+        <item>%1$s\'s sentry gun blew %2$s to pieces.</item>
+        <item>%1$s\'s sentry gun shot down %2$s\'s missile.</item>
+        <item>%1$s\'s sentry gun missed %2$s\'s missile.</item>
+        <item>%1$s\'s sentry gun shot down your missile.</item>
+        <item>%1$s\'s sentry gun missed your missile.</item>
+        <item>%1$s\'s sentry gun missed %2$s.</item>
+        <item>%1$s got too close to %2$s\'s sentry gun!</item>
+        <item>Your sentry gun shot down %1$s\'s missile.</item>
+        <item>Your sentry gun missed %1$s\'s missile.</item>
+        <item>%1$s died of radiation poisoning.</item>
+        <item>%1$s\'s %2$s went offline due to lack of funds.</item>
+        <item>Your %1$s went offline due to lack of funds.</item>
+        <item>%1$s made %2$s rage quit!</item>
+        <item>%1$s has gone AWOL.</item>
+        <item>%1$s\'s SAM launched %2$s at %3$s\'s %4$s.</item>
+        <item>Your SAM engaged %1$s\'s missile.</item>
+        <item>%1$s\'s SAM engaged your missile.</item>
+        <item>%1$s\'s %2$s missile hit %3$s\'s %4$s, causing %5$d HP of damage and destroying it.</item>
+        <item>%1$s\'s %2$s missile hit %3$s\'s %4$s, causing %5$d HP of damage.</item>
+        <item>%1$s\'s %2$s missile hit %3$s, causing %4$d HP of damage. %5$s died.</item>
+        <item>%1$s\'s %2$s missile hit %3$s, causing %4$d HP of damage.</item>
+        <item>You were wounded by %1$s!</item>
+        <item>You wounded %1$s!</item>
+        <item>%1$s killed %2$s!</item>
+        <item>%1$s destroyed your %2$s!</item>
+        <item>%1$s damaged your %2$s!</item>
+        <item>You destroyed %1$s\'s %2$s!</item>
+        <item>You damaged %1$s\'s %2$s!</item>
+        <item>%1$s attacked your ally %2$s!</item>
+        <item>%1$s attacked you!</item>
+        <item>%1$s\'s EMP pulse caused your %2$s to reboot.</item>
+        <item>Your EMP pulse caused %1$s\'s %2$s to reboot.</item>
+        <item>%1$s\'s interceptor lost its target.</item>
+        <item>%1$s\'s interceptor shot down their own missile.</item>
+        <item>%1$s\'s interceptor shot down your missile.</item>
+        <item>%1$s\'s interceptor missed your missile.</item>
+        <item>%1$s\'s interceptor shot down %2$s\'s missile.</item>
+        <item>%1$s\'s interceptor missed %2$s\'s missile.</item>
+        <item>Your interceptor shot down %1$s\'s missile.</item>
+        <item>Your interceptor missed %1$s\'s missile.</item>
+        <item>%1$s launched an interceptor at your missile.</item>
+        <item>%1$s launched an interceptor at %2$s\'s %3$s.</item>
+        <item>%1$s launched %2$s missile.</item>
+        <item>Give a warm, explosive welcome to %1$s, who has joined the Game!</item>
+        <item>%1$s is back!</item>
+        <item>%1$s collected %2$s worth £%3$d.</item>
+        <item>Rubble from %1$s\'s %2$s.</item>
+        <item>%1$s remotely repaired a %2$s.</item>
+        <item>%1$s repaired a %2$s.</item>
+        <item>%1$s repaired %2$s\'s %3$s.</item>
+        <item>%1$s constructed a nuclear missile site.</item>
+        <item>%1$s constructed a missile site.</item>
+        <item>%1$s constructed a SAM site.</item>
+        <item>%1$s constructed a sentry gun.</item>
+        <item>%1$s constructed an ore mine.</item>
+        <item>%1$s acquired a missile system.</item>
+        <item>%1$s acquired an air defence system.</item>
+        <item>%1$s acquired missiles.</item>
+        <item>%1$s acquired interceptors.</item>
+        <item>%1$s upgraded missile site slots.</item>
+        <item>%1$s upgraded SAM site slots.</item>
+        <item>%1$s upgraded missile slots.</item>
+        <item>%1$s upgraded interceptor slots.</item>
+        <item>%1$s upgraded missile site reload time.</item>
+        <item>%1$s upgraded SAM site reload time.</item>
+        <item>%1$s upgraded missile system reload time.</item>
+        <item>%1$s upgraded interceptor system reload time.</item>
+        <item>%1$s upgraded a missile site to nuclear.</item>
+        <item>Unfriendly player %1$s constructed a nuclear missile silo within EMP attack range of you.</item>
+        <item>Unfriendly player %1$s upgraded a missile site within EMP attack range of you to nuclear.</item>
+        <item>%1$s respawned.</item>
+        <item>%1$s healed.</item>
+        <item>%1$s is decommissioning a %2$s.</item>
+        <item>%1$s sold their missile system.</item>
+        <item>%1$s sold their air defence system.</item>
+        <item>%1$s sold a missile.</item>
+        <item>%1$s sold an interceptor.</item>
+        <item>The alliance %1$s has been founded by %2$s</item>
+        <item>%1$s requested to join %2$s.</item>
+        <item>%1$s is requesting to join %2$s. Go to alliances to accept/reject.</item>
+        <item>%1$s joined %2$s and is now your ally. Approved by %3$s.</item>
+        <item>%1$s\'s application to join %2$s was declined by %3$s.</item>
+        <item>%1$s\'s application to join %2$s was declined.</item>
+        <item>Your request to join %1$s was rejected by %2$s.</item>
+        <item>%1$s was kicked out of %2$s by %3$s.</item>
+        <item>You were kicked out of %1$s by %2$s.</item>
+        <item>%1$s was kicked out of %2$s.</item>
+        <item>%1$s promoted %2$s to lead %3$s.</item>
+        <item>Your alliance offered affiliation to %1$s (instigated by %2$s).</item>
+        <item>%1$s offered affiliation to your alliance (instigated by %2$s).</item>
+        <item>%1$s offered affiliation to %2$s (instigated by %3$s).</item>
+        <item>%1$s affiliated with %2$s (instigated by %3$s).</item>
+        <item>%1$s rejected affiliation from %2$s and declared war (instigated by %3$s).</item>
+        <item>%1$s rejected %2$s\'s affiliation offer (instigated by %3$s).</item>
+        <item>%1$s declared war on %2$s (instigated by %3$s).</item>
+        <item>%1$s won the war against %2$s! Each player wins £%3$d</item>
+        <item>%1$s drew with %2$s. No money for any of you lot!</item>
+        <item>Your alliance %1$s was disbanded. Reason: %2$s.</item>
+        <item>Alliance %1$s disbanded. Reason: %2$s.</item>
+        <item>%1$s was awarded £%2$d. Reason: %3$s</item>
+        <item>%1$s was given a shitty test missile by the God of Launch.</item>
+        <item>%1$s was granted compassionate invulnerability.</item>
+        <item>%1$s was banned for %2$dhrs. Reason: %3$s</item>
+        <item>%1$s was permabanned. Reason: %2$s</item>
+        <item>%1$s was permabanned.</item>
+        <item>%1$s was unbanned.</item>
+        <item>%1$s was banned.</item>
+        <item>Your avatar did not comply with the game rules and was removed.</item>
+        <item>Your name did not comply with the game rules and was changed.</item>
+        <item>You joined %1$s.</item>
+        <item>%1$s joined %2$s.</item>
+        <item>%1$s left %2$s.</item>
+        <item>%1$s disbanded.</item>
+    </string-array>
+    <string-array name="server_message_texts"/>
+    <string-array name="server_term_originals" translatable="false">
+        <item>missile site</item>
+        <item>SAM site</item>
+        <item>sentry gun</item>
+        <item>ore mine</item>
+        <item>Ore</item>
+        <item>No remaining players</item>
+        <item>No leader</item>
+        <item>Annihilated</item>
+    </string-array>
+    <string-array name="server_term_texts"/>
+</resources>

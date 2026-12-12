@@ -327,7 +327,7 @@ public class TextUtilities
         }
         else if(entity instanceof Loot)
         {
-            return (((Loot)entity).GetDescription().isEmpty() ? context.getString(R.string.loot) : context.getString(R.string.named_entity, context.getString(R.string.loot), ((Loot)entity).GetDescription()));
+            return (((Loot)entity).GetDescription().isEmpty() ? context.getString(R.string.loot) : context.getString(R.string.named_entity, context.getString(R.string.loot), ServerMessages.Translate(context, ((Loot)entity).GetDescription())));
         }
 
         return "NOT IMPLEMENTED! (GetEntityTypeAndName)";

@@ -12,6 +12,7 @@ import com.apps.fast.launch.UI.LaunchUICommon;
 import com.apps.fast.launch.activities.MainActivity;
 import com.apps.fast.launch.components.ClientDefs;
 import com.apps.fast.launch.components.Locatifier;
+import com.apps.fast.launch.components.ServerMessages;
 import com.apps.fast.launch.components.TextUtilities;
 import com.apps.fast.launch.components.Utilities;
 import com.apps.fast.launch.views.LaunchDialog;
@@ -567,7 +568,7 @@ public class MainNormalView extends LaunchView
 
                         if (event.GetTime() > Utilities.GetServerTime() - ClientDefs.EVENT_MAIN_SCREEN_PERSISTENCE)
                         {
-                            txtEvent1.setText(event.GetMessage());
+                            txtEvent1.setText(ServerMessages.Translate(context, event.GetMessage()));
                             txtEvent1.setVisibility(VISIBLE);
                         }
                     }
@@ -578,7 +579,7 @@ public class MainNormalView extends LaunchView
 
                         if (event.GetTime() > Utilities.GetServerTime() - ClientDefs.EVENT_MAIN_SCREEN_PERSISTENCE)
                         {
-                            txtEvent2.setText(event.GetMessage());
+                            txtEvent2.setText(ServerMessages.Translate(context, event.GetMessage()));
                             txtEvent2.setVisibility(VISIBLE);
                         }
                     }
@@ -589,7 +590,7 @@ public class MainNormalView extends LaunchView
 
                         if (event.GetTime() > Utilities.GetServerTime() - ClientDefs.EVENT_MAIN_SCREEN_PERSISTENCE)
                         {
-                            txtEvent3.setText(event.GetMessage());
+                            txtEvent3.setText(ServerMessages.Translate(context, event.GetMessage()));
                             txtEvent3.setVisibility(VISIBLE);
                         }
                     }

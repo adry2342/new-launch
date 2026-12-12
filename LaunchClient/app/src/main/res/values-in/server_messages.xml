@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same order as values/server_messages.xml -->
+<resources>
+    <string-array name="server_message_texts" formatted="false">
+        <item>Anda mati karena radiasi.</item>
+        <item>Menara senapan %1$s menghancurkan %2$s.</item>
+        <item>Menara senapan %1$s menembak jatuh rudal %2$s.</item>
+        <item>Menara senapan %1$s meleset dari rudal %2$s.</item>
+        <item>Menara senapan %1$s menembak jatuh rudal Anda.</item>
+        <item>Menara senapan %1$s meleset dari rudal Anda.</item>
+        <item>Menara senapan %1$s meleset dari %2$s.</item>
+        <item>%1$s terlalu dekat dengan menara senapan %2$s!</item>
+        <item>Menara senapan Anda menembak jatuh rudal %1$s.</item>
+        <item>Menara senapan Anda meleset dari rudal %1$s.</item>
+        <item>%1$s mati karena radiasi.</item>
+        <item>%1$s kehabisan uang, %2$s miliknya dimatikan.</item>
+        <item>%1$s Anda dimatikan karena kekurangan uang.</item>
+        <item>%1$s membuat %2$s keluar karena marah!</item>
+        <item>%1$s menghilang dari permainan.</item>
+        <item>Situs SAM %1$s meluncurkan %2$s ke %4$s milik %3$s.</item>
+        <item>Situs SAM Anda menyerang rudal %1$s.</item>
+        <item>Situs SAM %1$s menyerang rudal Anda.</item>
+        <item>Rudal %2$s milik %1$s mengenai %4$s milik %3$s: kerusakan %5$s HP dan hancur.</item>
+        <item>Rudal %2$s milik %1$s mengenai %4$s milik %3$s: kerusakan %5$s HP.</item>
+        <item>Rudal %2$s milik %1$s mengenai %3$s: kerusakan %4$s HP. %5$s mati.</item>
+        <item>Rudal %2$s milik %1$s mengenai %3$s: kerusakan %4$s HP.</item>
+        <item>Anda dilukai oleh %1$s!</item>
+        <item>Anda melukai %1$s!</item>
+        <item>%1$s membunuh %2$s!</item>
+        <item>%1$s menghancurkan %2$s Anda!</item>
+        <item>%1$s merusak %2$s Anda!</item>
+        <item>Anda menghancurkan %2$s milik %1$s!</item>
+        <item>Anda merusak %2$s milik %1$s!</item>
+        <item>%1$s menyerang sekutu Anda %2$s!</item>
+        <item>%1$s menyerang Anda!</item>
+        <item>Pulsa EMP %1$s membuat %2$s Anda dimulai ulang.</item>
+        <item>Pulsa EMP Anda membuat %2$s milik %1$s dimulai ulang.</item>
+        <item>Penghadang %1$s kehilangan target.</item>
+        <item>Penghadang %1$s menembak jatuh rudalnya sendiri.</item>
+        <item>Penghadang %1$s menembak jatuh rudal Anda.</item>
+        <item>Penghadang %1$s meleset dari rudal Anda.</item>
+        <item>Penghadang %1$s menembak jatuh rudal %2$s.</item>
+        <item>Penghadang %1$s meleset dari rudal %2$s.</item>
+        <item>Penghadang Anda menembak jatuh rudal %1$s.</item>
+        <item>Penghadang Anda meleset dari rudal %1$s.</item>
+        <item>%1$s meluncurkan penghadang ke rudal Anda.</item>
+        <item>%1$s meluncurkan penghadang ke %3$s milik %2$s.</item>
+        <item>%1$s meluncurkan rudal %2$s.</item>
+        <item>Sambut dengan hangat dan meledak %1$s, yang baru bergabung!</item>
+        <item>%1$s kembali!</item>
+        <item>%1$s mengambil %3$s: %2$s</item>
+        <item>Puing %2$s milik %1$s.</item>
+        <item>%1$s memperbaiki %2$s dari jauh.</item>
+        <item>%1$s memperbaiki %2$s.</item>
+        <item>%1$s memperbaiki %3$s milik %2$s.</item>
+        <item>%1$s membangun situs rudal nuklir.</item>
+        <item>%1$s membangun situs rudal.</item>
+        <item>%1$s membangun situs SAM.</item>
+        <item>%1$s membangun menara senapan.</item>
+        <item>%1$s membangun tambang.</item>
+        <item>%1$s membeli sistem rudal.</item>
+        <item>%1$s membeli sistem pertahanan udara.</item>
+        <item>%1$s membeli rudal.</item>
+        <item>%1$s membeli penghadang.</item>
+        <item>%1$s menambah slot situs rudal.</item>
+        <item>%1$s menambah slot situs SAM.</item>
+        <item>%1$s menambah slot rudal.</item>
+        <item>%1$s menambah slot penghadang.</item>
+        <item>%1$s mempercepat isi ulang situs rudal.</item>
+        <item>%1$s mempercepat isi ulang situs SAM.</item>
+        <item>%1$s mempercepat isi ulang sistem rudal.</item>
+        <item>%1$s mempercepat isi ulang sistem penghadang.</item>
+        <item>%1$s meningkatkan situs rudal menjadi nuklir.</item>
+        <item>Pemain tidak bersahabat %1$s membangun situs nuklir dan Anda dalam jangkauan EMP.</item>
+        <item>Pemain tidak bersahabat %1$s mengubah situs rudal menjadi nuklir dan Anda dalam jangkauan EMP.</item>
+        <item>%1$s hidup kembali.</item>
+        <item>%1$s memulihkan diri.</item>
+        <item>%1$s sedang membongkar %2$s.</item>
+        <item>%1$s menjual sistem rudalnya.</item>
+        <item>%1$s menjual sistem pertahanan udaranya.</item>
+        <item>%1$s menjual rudal.</item>
+        <item>%1$s menjual penghadang.</item>
+        <item>%2$s mendirikan aliansi %1$s.</item>
+        <item>%1$s meminta bergabung dengan %2$s.</item>
+        <item>%1$s ingin bergabung dengan %2$s. Buka aliansi untuk menerima/menolak.</item>
+        <item>%1$s bergabung dengan %2$s dan kini sekutu Anda. Disetujui oleh %3$s.</item>
+        <item>Permintaan %1$s untuk bergabung dengan %2$s ditolak oleh %3$s.</item>
+        <item>Permintaan %1$s untuk bergabung dengan %2$s ditolak.</item>
+        <item>Permintaan Anda untuk bergabung dengan %1$s ditolak oleh %2$s.</item>
+        <item>%1$s dikeluarkan dari %2$s oleh %3$s.</item>
+        <item>Anda dikeluarkan dari %1$s oleh %2$s.</item>
+        <item>%1$s dikeluarkan dari %2$s.</item>
+        <item>%1$s mengangkat %2$s sebagai pemimpin %3$s.</item>
+        <item>Aliansi Anda menawarkan afiliasi kepada %1$s (diprakarsai %2$s).</item>
+        <item>%1$s menawarkan afiliasi kepada aliansi Anda (diprakarsai %2$s).</item>
+        <item>%1$s menawarkan afiliasi kepada %2$s (diprakarsai %3$s).</item>
+        <item>%1$s berafiliasi dengan %2$s (diprakarsai %3$s).</item>
+        <item>%1$s menolak afiliasi %2$s dan menyatakan perang (diprakarsai %3$s).</item>
+        <item>%1$s menolak tawaran afiliasi %2$s (diprakarsai %3$s).</item>
+        <item>%1$s menyatakan perang terhadap %2$s (diprakarsai %3$s).</item>
+        <item>%1$s memenangkan perang melawan %2$s! Setiap pemain mendapat %3$s</item>
+        <item>%1$s seri dengan %2$s. Tidak ada uang untuk siapa pun!</item>
+        <item>Aliansi Anda %1$s dibubarkan. Alasan: %2$s.</item>
+        <item>Aliansi %1$s dibubarkan. Alasan: %2$s.</item>
+        <item>%1$s menerima %2$s. Alasan: %3$s</item>
+        <item>Dewa Launch memberi %1$s sebuah rudal uji coba.</item>
+        <item>%1$s diberi kekebalan atas dasar belas kasihan.</item>
+        <item>%1$s diblokir selama %2$s jam. Alasan: %3$s</item>
+        <item>%1$s diblokir selamanya. Alasan: %2$s</item>
+        <item>%1$s diblokir selamanya.</item>
+        <item>Blokir %1$s dicabut.</item>
+        <item>%1$s diblokir.</item>
+        <item>Avatar Anda melanggar aturan permainan dan dihapus.</item>
+        <item>Nama Anda melanggar aturan permainan dan diubah.</item>
+        <item>Anda bergabung dengan %1$s.</item>
+        <item>%1$s bergabung dengan %2$s.</item>
+        <item>%1$s keluar dari %2$s.</item>
+        <item>%1$s dibubarkan.</item>
+    </string-array>
+    <string-array name="server_term_texts">
+        <item>situs rudal</item>
+        <item>situs SAM</item>
+        <item>menara senapan</item>
+        <item>tambang</item>
+        <item>Bijih</item>
+        <item>tidak ada pemain tersisa</item>
+        <item>tidak ada pemimpin</item>
+        <item>dimusnahkan</item>
+    </string-array>
+</resources>

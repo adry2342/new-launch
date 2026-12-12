@@ -31,7 +31,7 @@ android {
         applicationId "com.newlaunch.game"
         minSdk 24
         targetSdk 35
-        versionCode 100
+        versionCode 101
         versionName "35.0-newlaunch"
         manifestPlaceholders = [MAPS_API_KEY: mapsProps.getProperty('MAPS_API_KEY', 'MISSING_MAPS_KEY')]
     }

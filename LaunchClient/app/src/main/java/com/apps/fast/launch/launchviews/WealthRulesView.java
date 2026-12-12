@@ -561,7 +561,17 @@ public class WealthRulesView extends LaunchView
                                     @Override
                                     public void onClick(View view)
                                     {
-                                        activity.ShowBasicOKDialog(context.getString(R.string.bonus_weekly_kills_description, ourPlayer.GetKills(), ourPlayer.GetKills() + 1, TextUtilities.GetCurrencyString(ourPlayer.GetKills() + 1 * config.GetHourlyBonusWeeklyKillsBatch())));
+                                        //The bonus goes up a step at 1, 2, 4, 8... kills, as per LaunchGame.GetWeeklyKillsBonus().
+                                        int lNextKills = 1;
+                                        int lNextBonus = config.GetHourlyBonusWeeklyKillsBatch();
+
+                                        while(ourPlayer.GetKills() >= lNextKills)
+                                        {
+                                            lNextKills *= 2;
+                                            lNextBonus += config.GetHourlyBonusWeeklyKillsBatch();
+                                        }
+
+                                        activity.ShowBasicOKDialog(context.getString(R.string.bonus_weekly_kills_description, ourPlayer.GetKills(), lNextKills, TextUtilities.GetCurrencyString(lNextBonus)));
                                     }
                                 });
 

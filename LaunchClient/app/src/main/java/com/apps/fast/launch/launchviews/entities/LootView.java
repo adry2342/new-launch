@@ -3,6 +3,7 @@ package com.apps.fast.launch.launchviews.entities;
 import android.widget.TextView;
 
 import com.apps.fast.launch.R;
+import com.apps.fast.launch.components.ServerMessages;
 import com.apps.fast.launch.activities.MainActivity;
 import com.apps.fast.launch.components.TextUtilities;
 import com.apps.fast.launch.launchviews.LaunchView;
@@ -39,7 +40,7 @@ LootView extends LaunchView
             inflate(context, R.layout.view_loot, this);
             ((EntityControls)findViewById(R.id.entityControls)).SetActivity(activity);
 
-            ((TextView) findViewById(R.id.txtLootTitle)).setText(loot.GetDescription());
+            ((TextView) findViewById(R.id.txtLootTitle)).setText(ServerMessages.Translate(context, loot.GetDescription()));
 
             txtValue = (TextView) findViewById(R.id.txtValue);
             txtExpiresIn = (TextView) findViewById(R.id.txtExpiresIn);

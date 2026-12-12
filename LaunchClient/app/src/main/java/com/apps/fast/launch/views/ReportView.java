@@ -7,6 +7,7 @@ import android.widget.TextView;
 import com.apps.fast.launch.R;
 import com.apps.fast.launch.UI.AvatarBitmaps;
 import com.apps.fast.launch.activities.MainActivity;
+import com.apps.fast.launch.components.ServerMessages;
 import com.apps.fast.launch.components.TextUtilities;
 import com.apps.fast.launch.components.Utilities;
 import com.apps.fast.launch.launchviews.LaunchView;
@@ -96,7 +97,7 @@ public class ReportView extends LaunchView
             lytText.addView(TextViewFromText(TextUtilities.GetDateAndTime(report.GetStartTime())));
         }
 
-        lytText.addView(TextViewFromText(report.GetMessage()));
+        lytText.addView(TextViewFromText(ServerMessages.Translate(context, report.GetMessage())));
     }
 
     private TextView TextViewFromText(String strText)

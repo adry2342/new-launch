@@ -7,6 +7,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.apps.fast.launch.R;
+import com.apps.fast.launch.components.ServerMessages;
 import com.apps.fast.launch.UI.AvatarBitmaps;
 import com.apps.fast.launch.UI.StructureIconBitmaps;
 import com.apps.fast.launch.activities.MainActivity;
@@ -100,7 +101,7 @@ public class DistancedEntityView extends FrameLayout
         else if(entity instanceof Loot)
         {
             imgType.setImageResource(R.drawable.marker_loot);
-            txtEntityName.setText(((Loot)entity).GetDescription());
+            txtEntityName.setText(ServerMessages.Translate(getContext(), ((Loot)entity).GetDescription()));
         }
         else
         {
