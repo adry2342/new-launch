@@ -360,6 +360,19 @@ public class LaunchConsole
                 }
                 break;
                 
+                case "registration":
+                {
+                    //New Launch: open or close new-account registration.
+                    if(args.length > 1 && args[1].equals("open"))
+                        game.SetRegistrationOpenMinutes(args.length > 2 ? Integer.parseInt(args[2]) : 60);
+                    else if(args.length > 1 && args[1].equals("close"))
+                        game.SetRegistrationOpenMinutes(0);
+                    
+                    long oRemaining = game.GetRegistrationOpenRemaining();
+                    LaunchLog.ConsoleMessage(oRemaining > 0 ? String.format("Registration is OPEN for %d more minutes.", (oRemaining + 59999) / 60000) : "Registration is CLOSED.");
+                }
+                break;
+                
                 case "save":
                 {
                     if(game.GetConfig().GetDebugFlags() != 0x00)
@@ -1181,6 +1194,7 @@ public class LaunchConsole
                     LaunchLog.ConsoleMessage("ffwd [ticks]       - Advance the game by [ticks] ticks.");
                     LaunchLog.ConsoleMessage("endweek            - Force end of week.");
                     LaunchLog.ConsoleMessage("save               - Save the game and take a backup.");
+                    LaunchLog.ConsoleMessage("registration [open [min]|close] - Allow new accounts for [min] minutes (default 60), or close.");
                     LaunchLog.ConsoleMessage("tempban [id] [why] - Temporarily ban player [id] for reason [why].");
                     LaunchLog.ConsoleMessage("permban [id] [why] - Permanently ban player [id] for reason [why].");
                     LaunchLog.ConsoleMessage("unban [id]         - Unban player [id]");

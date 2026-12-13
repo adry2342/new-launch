@@ -108,5 +108,7 @@ public interface LaunchServerGameInterface
     void NotifyAccountRestricted(User user);
     
     boolean GetIpAddressProscribed(String strIPAddress);
+    
+    boolean GetRegistrationOpen(); //New Launch: whether new accounts may be created right now.
     boolean GetLocationProscribed(GeoCoord geoLocation);
 }

@@ -2362,6 +2362,9 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
         if(player != null)
         {
             LaunchLog.Log(LaunchLog.LogType.GAME, LOG_NAME, String.format("Updating %s's location.", player.GetName()));
+            
+            if(!LocationPlausible(player, location.GetGeoCoord()))
+                return;
         
             long oPrevTime = player.GetLastSeen();
             player.SetLastSeen();
@@ -2370,6 +2373,7 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
             {
                 GeoCoord geoPrevPosition = player.GetPosition().GetCopy();
                 player.SetPosition(location.GetGeoCoord());
+                PositionTimes.put(player.GetID(), System.currentTimeMillis());
                 UpdateTrackingMissileThreats(lPlayerID);
                 
                 if(player.GetLastSeen() - oPrevTime < Defs.ON_THE_MOVE_TIME_THRESHOLD)
@@ -2954,6 +2958,12 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
                         byte cTypeID = missileSystem.GetSlotMissileType(cSlotNo);
                         MissileType type = config.GetMissileType(cTypeID);
                         GeoCoord geoTarget = new GeoCoord(fltTargetLatitude, fltTargetLongitude);
+                        
+                        //New Launch: the server checks range and tracking itself instead of trusting the app.
+                        if(!LaunchOrderValid(missileSite.GetPosition(), geoTarget, type))
+                            return false;
+                        
+                        bTracking = bTracking && type.GetTracking();
 
                         if(!ThreatensPlayer(lPlayerID, geoTarget, type, false, false))
                         {
@@ -2994,6 +3004,12 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
                     byte cTypeID = missileSystem.GetSlotMissileType(cSlotNo);
                     MissileType type = config.GetMissileType(cTypeID);
                     GeoCoord geoTarget = new GeoCoord(fltTargetLatitude, fltTargetLongitude);
+                    
+                    //New Launch: the server checks range and tracking itself instead of trusting the app.
+                    if(!LaunchOrderValid(player.GetPosition(), geoTarget, type))
+                        return false;
+                    
+                    bTracking = bTracking && type.GetTracking();
                     
                     if(!ThreatensPlayer(lPlayerID, geoTarget, type, false, false))
                     {
@@ -3166,6 +3182,11 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
     private boolean SellStructure(int lPlayerID, Structure structure)
     {
         Player player = Players.get(lPlayerID);
+        
+        //New Launch: the structure must exist and belong to the seller.
+        if(player == null || structure == null || structure.GetOwnerID() != lPlayerID)
+            return false;
+        
         LaunchLog.Log(LaunchLog.LogType.GAME, LOG_NAME, String.format("%s is attempting to sell a %s...", player.GetName(), structure.GetTypeName()));
         
         if((!structure.GetSelling()) && player.Functioning())
@@ -4406,6 +4427,77 @@ public class LaunchServerGame extends LaunchGame implements LaunchServerGameInte
         }        
     }
 
+    //New Launch: registration is closed unless the admin opens it from the console ("registration open [minutes]").
+    private volatile long oRegistrationOpenUntil = 0;
+    
+    public void SetRegistrationOpenMinutes(int lMinutes)
+    {
+        oRegistrationOpenUntil = lMinutes > 0 ? System.currentTimeMillis() + (long)lMinutes * 60000L : 0;
+    }
+    
+    public long GetRegistrationOpenRemaining()
+    {
+        return Math.max(0, oRegistrationOpenUntil - System.currentTimeMillis());
+    }
+    
+    @Override
+    public boolean GetRegistrationOpen()
+    {
+        return GetRegistrationOpenRemaining() > 0;
+    }
+    
+    //New Launch: fastest believable movement between two accepted locations, and the jump allowed regardless (GPS noise).
+    private static final float MAX_PLAUSIBLE_SPEED_KPH = 400.0f;
+    private static final float MAX_UNCHECKED_JUMP_KM = 5.0f;
+    private final java.util.Map<Integer, Long> PositionTimes = new java.util.concurrent.ConcurrentHashMap<>(); //Server time each player's position was last accepted.
+    
+    /** New Launch: rejects impossible coordinates and teleports. Uses server time, so the app can't fake it. */
+    private boolean LocationPlausible(Player player, GeoCoord geoNew)
+    {
+        float fltLat = geoNew.GetLatitude();
+        float fltLong = geoNew.GetLongitude();
+        
+        if(Float.isNaN(fltLat) || Float.isNaN(fltLong) || Math.abs(fltLat) > 90.0f || Math.abs(fltLong) > 180.0f)
+        {
+            LaunchLog.Log(LaunchLog.LogType.CHEATING, player.GetName(), "Invalid coordinates rejected.");
+            return false;
+        }
+        
+        Long oPositionTime = PositionTimes.get(player.GetID());
+        
+        if(oPositionTime != null && player.GetPosition().GetValid() && !player.Destroyed())
+        {
+            float fltDistance = player.GetPosition().DistanceTo(geoNew);
+            float fltHours = (float)(System.currentTimeMillis() - oPositionTime) / Defs.MS_PER_HOUR_FLT;
+            
+            if(fltDistance > MAX_UNCHECKED_JUMP_KM && fltDistance > MAX_PLAUSIBLE_SPEED_KPH * fltHours)
+            {
+                LaunchLog.Log(LaunchLog.LogType.CHEATING, player.GetName(), String.format("Impossible move of %.1fkm in %.2fh rejected.", fltDistance, fltHours));
+                return false;
+            }
+        }
+        
+        return true;
+    }
+    
+    /** New Launch: a launch order must be in range of where it's fired from. */
+    private boolean LaunchOrderValid(GeoCoord geoFrom, GeoCoord geoTarget, MissileType type)
+    {
+        if(type == null || Float.isNaN(geoTarget.GetLatitude()) || Float.isNaN(geoTarget.GetLongitude()))
+            return false;
+        
+        float fltDistance = geoFrom.DistanceTo(geoTarget);
+        float fltRange = config.GetMissileRange(type.GetRangeIndex());
+        
+        if(fltDistance > fltRange)
+        {
+            LaunchLog.Log(LaunchLog.LogType.CHEATING, LOG_NAME, String.format("Launch refused: target %.1fkm away, %s range is %.1fkm.", fltDistance, type.GetName(), fltRange));
+            return false;
+        }
+        
+        return true;
+    }
+    
     @Override
     public boolean GetIpAddressProscribed(String strIPAddress)
     {

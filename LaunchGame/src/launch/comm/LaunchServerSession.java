@@ -56,6 +56,14 @@ public class LaunchServerSession extends LaunchSession
     private boolean bSendingReport = false;
     private boolean bCanReceiveUpdates = false;
     
+    //New Launch: protection against abusive connections.
+    private static final int MAX_CLIENT_DATA_LENGTH = 512 * 1024;   //Largest message accepted from a client (avatars are ~20 KB).
+    private static final int MAX_AVATAR_UPLOADS_PER_SESSION = 5;
+    private static final int MAX_MESSAGES_PER_SECOND = 300;         //A normal login burst is well under 100.
+    private int lAvatarUploads = 0;
+    private long oRateWindow = 0;
+    private int lRateCount = 0;
+    
     private String strIPAddress;
     
     private int lSnapshotReports = 0;
@@ -68,7 +76,35 @@ public class LaunchServerSession extends LaunchSession
         this.lID = lID;
         strIPAddress = connection.GetAddress();
         this.gameInterface = gameInterface;
+        tobComm.SetMaxDataLength(MAX_CLIENT_DATA_LENGTH);
         Start();
+    }
+    
+    public String GetIPAddress() { return strIPAddress; }
+    
+    /** New Launch: true (and the session is closed) if the client is flooding us with messages. */
+    private synchronized boolean Flooding()
+    {
+        long oWindow = System.currentTimeMillis() / 1000;
+        
+        if(oWindow != oRateWindow)
+        {
+            oRateWindow = oWindow;
+            lRateCount = 0;
+        }
+        
+        if(++lRateCount > MAX_MESSAGES_PER_SECOND)
+        {
+            if(lRateCount == MAX_MESSAGES_PER_SECOND + 1)
+            {
+                LaunchLog.Log(CHEATING, strLogName, String.format("Message flood from %s. Closing session.", strIPAddress));
+                Close();
+            }
+            
+            return true;
+        }
+        
+        return false;
     }
     
     @Override
@@ -91,6 +127,19 @@ public class LaunchServerSession extends LaunchSession
 
     @Override
     public void ObjectReceived(int lObject, int lInstanceNumber, int lOffset, byte[] cData)
+    {
+        //New Launch: one player action at a time across the whole server (and never during a game tick), so
+        //money and slots can't be spent twice by sending the same order in parallel.
+        if(!Flooding())
+        {
+            synchronized(gameInterface.GetGame())
+            {
+                HandleObjectReceived(lObject, lInstanceNumber, lOffset, cData);
+            }
+        }
+    }
+    
+    private void HandleObjectReceived(int lObject, int lInstanceNumber, int lOffset, byte[] cData)
     {
         ByteBuffer bb = ByteBuffer.wrap(cData);
         
@@ -218,6 +267,14 @@ public class LaunchServerSession extends LaunchSession
                 String strIdentity = Security.BytesToHexString(cDeviceID);
                 String strPlayerName = LaunchUtilities.StringFromData(bb);
                 int lAvatarID = bb.getInt();
+                
+                if(!gameInterface.GetRegistrationOpen())
+                {
+                    //New Launch: new accounts only while the admin has opened registration.
+                    LaunchLog.Log(CHEATING, strLogName, String.format("Registration refused (closed) for %s from %s.", strPlayerName, strIPAddress));
+                    tobComm.SendObject(PermBanData, LaunchUtilities.GetStringData("Registro cerrado. Pide al administrador que lo abra y vuelve a intentarlo."));
+                    break;
+                }
              
                 if(strPlayerName.length() <= Defs.MAX_PLAYER_NAME_LENGTH &&
                    strPlayerName.length() > 0 &&
@@ -244,6 +301,14 @@ public class LaunchServerSession extends LaunchSession
             
             case Avatar:
             {
+                //New Launch: avatars are small; refuse anything big and stop repeated uploads filling the disk.
+                if(cData.length > MAX_CLIENT_DATA_LENGTH || ++lAvatarUploads > MAX_AVATAR_UPLOADS_PER_SESSION)
+                {
+                    LaunchLog.Log(CHEATING, strLogName, String.format("Avatar upload refused (%d bytes, upload %d) from %s.", cData.length, lAvatarUploads, strIPAddress));
+                    tobComm.SendCommand(ActionFailed, 0);
+                    break;
+                }
+                
                 synchronized(AvatarMutex)
                 {
                     File file = new File(String.format(Defs.IMAGE_FILE_FORMAT, Defs.LOCATION_AVATARS, lNewAvatarID));
@@ -843,6 +908,14 @@ public class LaunchServerSession extends LaunchSession
                             boolean bPermanent = bb.get() != 0x00;
                             Player banner = gameInterface.GetGame().GetPlayer(AuthenticatedUser.GetPlayerID());
                             
+                            //New Launch: only administrators may ban.
+                            if(banner == null || !banner.GetIsAnAdmin())
+                            {
+                                LaunchLog.Log(CHEATING, strLogName, String.format("Non-admin %s tried to ban player %d.", banner == null ? "?" : banner.GetName(), lInstanceNumber));
+                                tobComm.SendCommand(ActionFailed, lInstanceNumber);
+                                break;
+                            }
+                            
                             HandleSimpleResult(tobComm, lInstanceNumber,
                                     bPermanent ? gameInterface.PermaBan(lInstanceNumber, strReason, banner.GetName()) :
                                                  gameInterface.TempBan(lInstanceNumber, strReason, banner.GetName()),
@@ -875,6 +948,17 @@ public class LaunchServerSession extends LaunchSession
 
     @Override
     public void CommandReceived(int lCommand, int lInstanceNumber)
+    {
+        if(!Flooding())
+        {
+            synchronized(gameInterface.GetGame())
+            {
+                HandleCommandReceived(lCommand, lInstanceNumber);
+            }
+        }
+    }
+    
+    private void HandleCommandReceived(int lCommand, int lInstanceNumber)
     {
         switch(lCommand)
         {
@@ -1282,6 +1366,9 @@ public class LaunchServerSession extends LaunchSession
     @Override
     public void ObjectRequested(int lObject, int lInstanceNumber, int lOffset, int lLength)
     {
+        if(Flooding())
+            return;
+        
         switch(lObject)
         {
             case GameSnapshot:

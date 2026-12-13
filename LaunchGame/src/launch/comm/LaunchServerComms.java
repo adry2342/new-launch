@@ -80,6 +80,13 @@ public class LaunchServerComms extends LaunchComms
                         try
                         {
                             Socket socket = serverSocket.accept();
+                            
+                            //New Launch: cap connections per address and in total, so nobody can exhaust the server.
+                            if(!ConnectionAllowed(socket))
+                            {
+                                try { socket.close(); } catch(Exception ex) { /* Don't care */ }
+                                continue;
+                            }
 
                             LaunchLog.Log(COMMS, LOG_NAME, String.format("Client connected, hash %08X. Creating session.", socket.hashCode()));
                             lTotalSessionsOpened++;
@@ -119,6 +126,29 @@ public class LaunchServerComms extends LaunchComms
         {
             session.Close();
         }
+    }
+    
+    private static final int MAX_SESSIONS_PER_ADDRESS = 6;
+    private static final int MAX_SESSIONS_TOTAL = 200;
+    
+    private boolean ConnectionAllowed(Socket socket)
+    {
+        String strAddress = socket.getInetAddress() == null ? "" : socket.getInetAddress().toString().replace("/", ""); //Same form as TCPProvider.GetAddress().
+        int lFromAddress = 0;
+        
+        for(LaunchServerSession session : Sessions.values())
+        {
+            if(strAddress.equals(session.GetIPAddress()))
+                lFromAddress++;
+        }
+        
+        if(lFromAddress >= MAX_SESSIONS_PER_ADDRESS || Sessions.size() >= MAX_SESSIONS_TOTAL)
+        {
+            LaunchLog.Log(COMMS, LOG_NAME, String.format("Connection from %s refused (%d from it, %d total).", strAddress, lFromAddress, Sessions.size()));
+            return false;
+        }
+        
+        return true;
     }
     
     public void ShutDown()

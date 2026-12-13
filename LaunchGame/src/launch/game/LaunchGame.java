@@ -99,7 +99,7 @@ public abstract class LaunchGame implements LaunchEntityListener
                 {
                     CommsTick(TICK_RATE_COMMS);
                 }
-                catch(Exception ex)
+                catch(Throwable ex) //New Launch: an Error would otherwise silently cancel this service forever.
                 {
                     LaunchLog.Log(LaunchLog.LogType.GAME, "CommsServiceErrors", "Unhandled comms tick error: " + ex.getMessage());
                     ex.printStackTrace();
@@ -115,9 +115,13 @@ public abstract class LaunchGame implements LaunchEntityListener
             {
                 try
                 {
-                    GameTick(TICK_RATE_GAME);
+                    //New Launch: player actions and the game tick take turns (see LaunchServerSession).
+                    synchronized(LaunchGame.this)
+                    {
+                        GameTick(TICK_RATE_GAME);
+                    }
                 }
-                catch(Exception ex)
+                catch(Throwable ex) //New Launch: an Error would otherwise silently cancel this service forever.
                 {
                     LaunchLog.Log(LaunchLog.LogType.GAME, "GameServiceErrors", "Unhandled game tick error: " + ex.getMessage());
                     ex.printStackTrace();

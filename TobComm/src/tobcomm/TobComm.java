@@ -88,6 +88,12 @@ public class TobComm
     
     private boolean bObjectSync = false;
     
+    //New Launch: largest data payload accepted from the other end. Unlimited by default (the client receives big
+    //snapshots); the server lowers it so a forged length can't make it allocate gigabytes.
+    private int lMaxDataLength = Integer.MAX_VALUE;
+    
+    public void SetMaxDataLength(int lMaxDataLength) { this.lMaxDataLength = lMaxDataLength; }
+    
     public TobComm(TobCommInterface owner)
     {
         this.owner = owner;
@@ -199,6 +205,13 @@ public class TobComm
                             if (cMessageType == MESSAGE_TYPE_REQUEST)
                             {
                                 Discharge();
+                            }
+                            else if(lLength < 0 || lLength > lMaxDataLength)
+                            {
+                                //New Launch: impossible size. Drop the connection.
+                                state = State.Idle;
+                                owner.Error(strErrors[ERROR_FATAL_ERROR]);
+                                return;
                             }
                             else
                             {
